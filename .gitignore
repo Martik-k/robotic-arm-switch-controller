@@ -219,3 +219,9 @@ __marimo__/
 
 plan.md
 desicions.md
+
+# Training outputs and cached rover repo
+runs/
+models/
+.cache/
+results/*.mp4
