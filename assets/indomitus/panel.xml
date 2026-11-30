@@ -1,0 +1,212 @@
+<mujoco model="indomitus_panel">
+  <compiler angle="radian" meshdir="meshes/"/>
+
+  <asset>
+    <mesh name="panel" file="panel.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="main_switch" file="main_switch.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="switch" file="switch.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="MCB_1P" file="MCB_1P.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+
+  <worldbody>
+    <body name="panel_base_link">
+      <inertial pos="0 0 0" mass="3" diaginertia="0.001 0.001 0.001"/>
+      <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.5 0.5 0.55 1" mesh="panel"/>
+      <geom size="0.165 0.036 0.225" pos="0 0.013 0.225" type="box" rgba="0.5 0.5 0.55 1"/>
+      <body name="panel_main_switch_1_link" pos="0.042355 -0.0059 0.109905" quat="0.5 0.5 -0.5 0.5">
+        <inertial pos="0 0 0" mass="0.05" diaginertia="0.001 0.001 0.001"/>
+        <joint name="panel_main_switch_1_joint" pos="0 0 0" axis="0 0 1" range="-1.5708 0" actuatorfrcrange="-5 5" damping="0.05" frictionloss="0.05"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.83 0.42 0.5 1" mesh="main_switch"/>
+        <geom type="mesh" rgba="0.83 0.42 0.5 1" mesh="main_switch"/>
+      </body>
+      <body name="panel_main_switch_2_link" pos="0.122355 -0.0059 0.109905" quat="0.5 0.5 -0.5 0.5">
+        <inertial pos="0 0 0" mass="0.05" diaginertia="0.001 0.001 0.001"/>
+        <joint name="panel_main_switch_2_joint" pos="0 0 0" axis="0 0 1" range="-1.5708 0" actuatorfrcrange="-5 5" damping="0.05" frictionloss="0.05"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.83 0.42 0.5 1" mesh="main_switch"/>
+        <geom type="mesh" rgba="0.83 0.42 0.5 1" mesh="main_switch"/>
+      </body>
+      <body name="panel_switch_1_link" pos="0.119578 0 0.20797" quat="0 0 0 1">
+        <inertial pos="0 0 0" mass="0.03" diaginertia="0.001 0.001 0.001"/>
+        <joint name="panel_switch_1_joint" pos="0 0 0" axis="0 1 0" range="-1.5708 0" actuatorfrcrange="-5 5" damping="0.05" frictionloss="0.05"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.5 0.5 0.55 1" mesh="switch"/>
+        <geom type="mesh" rgba="0.5 0.5 0.55 1" mesh="switch"/>
+      </body>
+      <body name="panel_switch_2_link" pos="0.059789 0 0.20797" quat="0 0 0 1">
+        <inertial pos="0 0 0" mass="0.03" diaginertia="0.001 0.001 0.001"/>
+        <joint name="panel_switch_2_joint" pos="0 0 0" axis="0 1 0" range="-1.5708 0" actuatorfrcrange="-5 5" damping="0.05" frictionloss="0.05"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.5 0.5 0.55 1" mesh="switch"/>
+        <geom type="mesh" rgba="0.5 0.5 0.55 1" mesh="switch"/>
+      </body>
+      <body name="panel_switch_3_link" pos="0 0 0.20797" quat="0 0 0 1">
+        <inertial pos="0 0 0" mass="0.03" diaginertia="0.001 0.001 0.001"/>
+        <joint name="panel_switch_3_joint" pos="0 0 0" axis="0 1 0" range="-1.5708 0" actuatorfrcrange="-5 5" damping="0.05" frictionloss="0.05"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.5 0.5 0.55 1" mesh="switch"/>
+        <geom type="mesh" rgba="0.5 0.5 0.55 1" mesh="switch"/>
+      </body>
+      <body name="panel_switch_4_link" pos="-0.059789 0 0.20797" quat="0 0 0 1">
+        <inertial pos="0 0 0" mass="0.03" diaginertia="0.001 0.001 0.001"/>
+        <joint name="panel_switch_4_joint" pos="0 0 0" axis="0 1 0" range="-1.5708 0" actuatorfrcrange="-5 5" damping="0.05" frictionloss="0.05"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.5 0.5 0.55 1" mesh="switch"/>
+        <geom type="mesh" rgba="0.5 0.5 0.55 1" mesh="switch"/>
+      </body>
+      <body name="panel_switch_5_link" pos="-0.119578 0 0.20797" quat="0 0 0 1">
+        <inertial pos="0 0 0" mass="0.03" diaginertia="0.001 0.001 0.001"/>
+        <joint name="panel_switch_5_joint" pos="0 0 0" axis="0 1 0" range="-1.5708 0" actuatorfrcrange="-5 5" damping="0.05" frictionloss="0.05"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.5 0.5 0.55 1" mesh="switch"/>
+        <geom type="mesh" rgba="0.5 0.5 0.55 1" mesh="switch"/>
+      </body>
+      <body name="panel_breaker_1_link" pos="-0.150607 0.000926 0.305081">
+        <inertial pos="0 0 0" mass="0.01" diaginertia="0.001 0.001 0.001"/>
+        <joint name="panel_breaker_1_joint" pos="0 0 0" axis="1 0 0" range="0 1.0472" actuatorfrcrange="-5 5" damping="0.02" frictionloss="0.02"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+        <geom type="mesh" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+      </body>
+      <body name="panel_breaker_2_link" pos="-0.132607 0.000926 0.305081">
+        <inertial pos="0 0 0" mass="0.01" diaginertia="0.001 0.001 0.001"/>
+        <joint name="panel_breaker_2_joint" pos="0 0 0" axis="1 0 0" range="0 1.0472" actuatorfrcrange="-5 5" damping="0.02" frictionloss="0.02"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+        <geom type="mesh" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+      </body>
+      <body name="panel_breaker_3_link" pos="-0.114607 0.000926 0.305081">
+        <inertial pos="0 0 0" mass="0.01" diaginertia="0.001 0.001 0.001"/>
+        <joint name="panel_breaker_3_joint" pos="0 0 0" axis="1 0 0" range="0 1.0472" actuatorfrcrange="-5 5" damping="0.02" frictionloss="0.02"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+        <geom type="mesh" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+      </body>
+      <body name="panel_breaker_4_link" pos="-0.096607 0.000926 0.305081">
+        <inertial pos="0 0 0" mass="0.01" diaginertia="0.001 0.001 0.001"/>
+        <joint name="panel_breaker_4_joint" pos="0 0 0" axis="1 0 0" range="0 1.0472" actuatorfrcrange="-5 5" damping="0.02" frictionloss="0.02"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+        <geom type="mesh" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+      </body>
+      <body name="panel_breaker_5_link" pos="-0.078607 0.000926 0.305081">
+        <inertial pos="0 0 0" mass="0.01" diaginertia="0.001 0.001 0.001"/>
+        <joint name="panel_breaker_5_joint" pos="0 0 0" axis="1 0 0" range="0 1.0472" actuatorfrcrange="-5 5" damping="0.02" frictionloss="0.02"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+        <geom type="mesh" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+      </body>
+      <body name="panel_breaker_6_link" pos="-0.060607 0.000926 0.305081">
+        <inertial pos="0 0 0" mass="0.01" diaginertia="0.001 0.001 0.001"/>
+        <joint name="panel_breaker_6_joint" pos="0 0 0" axis="1 0 0" range="0 1.0472" actuatorfrcrange="-5 5" damping="0.02" frictionloss="0.02"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+        <geom type="mesh" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+      </body>
+      <body name="panel_breaker_7_link" pos="-0.042607 0.000926 0.305081">
+        <inertial pos="0 0 0" mass="0.01" diaginertia="0.001 0.001 0.001"/>
+        <joint name="panel_breaker_7_joint" pos="0 0 0" axis="1 0 0" range="0 1.0472" actuatorfrcrange="-5 5" damping="0.02" frictionloss="0.02"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+        <geom type="mesh" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+      </body>
+      <body name="panel_breaker_8_link" pos="-0.024607 0.000926 0.305081">
+        <inertial pos="0 0 0" mass="0.01" diaginertia="0.001 0.001 0.001"/>
+        <joint name="panel_breaker_8_joint" pos="0 0 0" axis="1 0 0" range="0 1.0472" actuatorfrcrange="-5 5" damping="0.02" frictionloss="0.02"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+        <geom type="mesh" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+      </body>
+      <body name="panel_breaker_9_link" pos="-0.006607 0.000926 0.305081">
+        <inertial pos="0 0 0" mass="0.01" diaginertia="0.001 0.001 0.001"/>
+        <joint name="panel_breaker_9_joint" pos="0 0 0" axis="1 0 0" range="0 1.0472" actuatorfrcrange="-5 5" damping="0.02" frictionloss="0.02"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+        <geom type="mesh" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+      </body>
+      <body name="panel_breaker_10_link" pos="0.011393 0.000926 0.305081">
+        <inertial pos="0 0 0" mass="0.01" diaginertia="0.001 0.001 0.001"/>
+        <joint name="panel_breaker_10_joint" pos="0 0 0" axis="1 0 0" range="0 1.0472" actuatorfrcrange="-5 5" damping="0.02" frictionloss="0.02"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+        <geom type="mesh" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+      </body>
+      <body name="panel_breaker_11_link" pos="0.029393 0.000926 0.305081">
+        <inertial pos="0 0 0" mass="0.01" diaginertia="0.001 0.001 0.001"/>
+        <joint name="panel_breaker_11_joint" pos="0 0 0" axis="1 0 0" range="0 1.0472" actuatorfrcrange="-5 5" damping="0.02" frictionloss="0.02"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+        <geom type="mesh" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+      </body>
+      <body name="panel_breaker_12_link" pos="0.047393 0.000926 0.305081">
+        <inertial pos="0 0 0" mass="0.01" diaginertia="0.001 0.001 0.001"/>
+        <joint name="panel_breaker_12_joint" pos="0 0 0" axis="1 0 0" range="0 1.0472" actuatorfrcrange="-5 5" damping="0.02" frictionloss="0.02"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+        <geom type="mesh" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+      </body>
+      <body name="panel_breaker_13_link" pos="0.065393 0.000926 0.305081">
+        <inertial pos="0 0 0" mass="0.01" diaginertia="0.001 0.001 0.001"/>
+        <joint name="panel_breaker_13_joint" pos="0 0 0" axis="1 0 0" range="0 1.0472" actuatorfrcrange="-5 5" damping="0.02" frictionloss="0.02"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+        <geom type="mesh" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+      </body>
+      <body name="panel_breaker_14_link" pos="0.083393 0.000926 0.305081">
+        <inertial pos="0 0 0" mass="0.01" diaginertia="0.001 0.001 0.001"/>
+        <joint name="panel_breaker_14_joint" pos="0 0 0" axis="1 0 0" range="0 1.0472" actuatorfrcrange="-5 5" damping="0.02" frictionloss="0.02"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+        <geom type="mesh" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+      </body>
+      <body name="panel_breaker_15_link" pos="0.101393 0.000926 0.305081">
+        <inertial pos="0 0 0" mass="0.01" diaginertia="0.001 0.001 0.001"/>
+        <joint name="panel_breaker_15_joint" pos="0 0 0" axis="1 0 0" range="0 1.0472" actuatorfrcrange="-5 5" damping="0.02" frictionloss="0.02"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+        <geom type="mesh" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+      </body>
+      <body name="panel_breaker_16_link" pos="0.119393 0.000926 0.305081">
+        <inertial pos="0 0 0" mass="0.01" diaginertia="0.001 0.001 0.001"/>
+        <joint name="panel_breaker_16_joint" pos="0 0 0" axis="1 0 0" range="0 1.0472" actuatorfrcrange="-5 5" damping="0.02" frictionloss="0.02"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+        <geom type="mesh" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+      </body>
+      <body name="panel_breaker_17_link" pos="0.137393 0.000926 0.305081">
+        <inertial pos="0 0 0" mass="0.01" diaginertia="0.001 0.001 0.001"/>
+        <joint name="panel_breaker_17_joint" pos="0 0 0" axis="1 0 0" range="0 1.0472" actuatorfrcrange="-5 5" damping="0.02" frictionloss="0.02"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+        <geom type="mesh" rgba="0.92 0.92 0.92 1" mesh="MCB_1P"/>
+      </body>
+      <body name="panel_indicator_1_link" pos="-0.119578 -0.003 0.365">
+        <inertial pos="0 0 0" mass="0.001" diaginertia="0.001 0.001 0.001"/>
+        <geom size="0.011 0.002 0.007" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.25 0.85 0.3 1"/>
+        <geom size="0.011 0.002 0.007" type="box" rgba="0.25 0.85 0.3 1"/>
+      </body>
+      <body name="panel_indicator_2_link" pos="-0.059789 -0.003 0.365">
+        <inertial pos="0 0 0" mass="0.001" diaginertia="0.001 0.001 0.001"/>
+        <geom size="0.011 0.002 0.007" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.25 0.85 0.3 1"/>
+        <geom size="0.011 0.002 0.007" type="box" rgba="0.25 0.85 0.3 1"/>
+      </body>
+      <body name="panel_indicator_3_link" pos="0 -0.003 0.365">
+        <inertial pos="0 0 0" mass="0.001" diaginertia="0.001 0.001 0.001"/>
+        <geom size="0.011 0.002 0.007" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.25 0.85 0.3 1"/>
+        <geom size="0.011 0.002 0.007" type="box" rgba="0.25 0.85 0.3 1"/>
+      </body>
+      <body name="panel_indicator_4_link" pos="0.059789 -0.003 0.365">
+        <inertial pos="0 0 0" mass="0.001" diaginertia="0.001 0.001 0.001"/>
+        <geom size="0.011 0.002 0.007" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.25 0.85 0.3 1"/>
+        <geom size="0.011 0.002 0.007" type="box" rgba="0.25 0.85 0.3 1"/>
+      </body>
+      <body name="panel_indicator_5_link" pos="0.119578 -0.003 0.365">
+        <inertial pos="0 0 0" mass="0.001" diaginertia="0.001 0.001 0.001"/>
+        <geom size="0.011 0.002 0.007" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.25 0.85 0.3 1"/>
+        <geom size="0.011 0.002 0.007" type="box" rgba="0.25 0.85 0.3 1"/>
+      </body>
+      <body name="panel_socket_1_link" pos="-0.1 -0.006 0.109905" quat="0.707107 0.707107 0 0">
+        <inertial pos="0 0 0" mass="0.005" diaginertia="0.001 0.001 0.001"/>
+        <geom size="0.012 0.006" type="cylinder" contype="0" conaffinity="0" group="1" density="0" rgba="0.65 0.65 0.68 1"/>
+        <geom size="0.012 0.006" type="cylinder" rgba="0.65 0.65 0.68 1"/>
+      </body>
+      <body name="panel_socket_2_link" pos="-0.06 -0.006 0.109905" quat="0.707107 0.707107 0 0">
+        <inertial pos="0 0 0" mass="0.005" diaginertia="0.001 0.001 0.001"/>
+        <geom size="0.012 0.006" type="cylinder" contype="0" conaffinity="0" group="1" density="0" rgba="0.65 0.65 0.68 1"/>
+        <geom size="0.012 0.006" type="cylinder" rgba="0.65 0.65 0.68 1"/>
+      </body>
+      <body name="panel_marker_top_left_link" pos="-0.135 -0.003 0.415">
+        <inertial pos="0 0 0" mass="0.001" diaginertia="0.001 0.001 0.001"/>
+        <geom size="0.02 0.001 0.02" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.03 0.03 0.03 1"/>
+        <geom size="0.02 0.001 0.02" type="box" rgba="0.03 0.03 0.03 1"/>
+      </body>
+      <body name="panel_marker_top_right_link" pos="0.135 -0.003 0.415">
+        <inertial pos="0 0 0" mass="0.001" diaginertia="0.001 0.001 0.001"/>
+        <geom size="0.02 0.001 0.02" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.03 0.03 0.03 1"/>
+        <geom size="0.02 0.001 0.02" type="box" rgba="0.03 0.03 0.03 1"/>
+      </body>
+      <body name="panel_marker_bottom_left_link" pos="-0.135 -0.003 0.035">
+        <inertial pos="0 0 0" mass="0.001" diaginertia="0.001 0.001 0.001"/>
+        <geom size="0.02 0.001 0.02" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.03 0.03 0.03 1"/>
+        <geom size="0.02 0.001 0.02" type="box" rgba="0.03 0.03 0.03 1"/>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

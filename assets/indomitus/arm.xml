@@ -1,0 +1,75 @@
+<mujoco model="indomitus_arm">
+  <compiler angle="radian" meshdir="meshes/"/>
+
+  <asset>
+    <mesh name="arm_mount_v2" file="arm_mount_v2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="arm_base_v2" file="arm_base_v2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="arm_shoulder_v2" file="arm_shoulder_v2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="arm_forearm_v2" file="arm_forearm_v2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="arm_wrist_v2" file="arm_wrist_v2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="arm_jaw_gripper_v3" file="arm_jaw_gripper_v3.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="arm_jaw_gripper_finger_v3" file="arm_jaw_gripper_finger_v3.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+
+  <worldbody>
+    <body name="arm_mount_link">
+      <inertial pos="0 0 0" mass="1" diaginertia="0.001 0.001 0.001"/>
+      <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.7 0.7 0.7 1" mesh="arm_mount_v2"/>
+      <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="arm_mount_v2"/>
+      <body name="arm_base_link" pos="0.06 0 0.021" quat="0.707107 0 0 -0.707107">
+        <inertial pos="0 0 0" mass="2" diaginertia="0.001 0.001 0.001"/>
+        <joint name="arm_mount_base_joint" pos="0 0 0" axis="0 0 1" range="-3.14159 0" actuatorfrcrange="-100 100"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.7 0.7 0.7 1" mesh="arm_base_v2"/>
+        <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="arm_base_v2"/>
+        <body name="arm_shoulder_link" pos="-0.040366 -0.000325 0.103" quat="0 0 -0.5 -0.866025">
+          <inertial pos="0 0 0" mass="1.5" diaginertia="0.001 0.001 0.001"/>
+          <joint name="arm_base_shoulder_joint" pos="0 0 0" axis="1 0 0" range="-3.49066 3.49066" actuatorfrcrange="-100 100"/>
+          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.7 0.7 0.7 1" mesh="arm_shoulder_v2"/>
+          <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="arm_shoulder_v2"/>
+          <body name="arm_forearm_link" pos="0 0.3 0" quat="0.793353 0.608761 0 0">
+            <inertial pos="0 0 0" mass="1" diaginertia="0.001 0.001 0.001"/>
+            <joint name="arm_shoulder_forearm_joint" pos="0 0 0" axis="1 0 0" range="-1.5708 1.5708" actuatorfrcrange="-100 100"/>
+            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.7 0.7 0.7 1" mesh="arm_forearm_v2"/>
+            <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="arm_forearm_v2"/>
+            <body name="arm_wrist_1_link" pos="-0.0173 0.3 0" quat="0.707107 0 0.707107 0">
+              <inertial pos="0 0 0" mass="0.5" diaginertia="0.001 0.001 0.001"/>
+              <joint name="arm_forearm_wrist_1_joint" pos="0 0 0" axis="0 0 1" range="-3.49066 3.49066" actuatorfrcrange="-100 100"/>
+              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.7 0.7 0.7 1" mesh="arm_wrist_v2"/>
+              <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="arm_wrist_v2"/>
+              <body name="arm_wrist_2_link" pos="0.0323 0 -0.035" quat="0.5 -0.5 -0.5 0.5">
+                <inertial pos="0 0 0" mass="0.3" diaginertia="0.001 0.001 0.001"/>
+                <joint name="arm_wrist_1_wrist_2_joint" pos="0 0 0" axis="0 0 1" range="-3.49066 3.49066" actuatorfrcrange="-100 100"/>
+                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.7 0.7 0.7 1" mesh="arm_wrist_v2"/>
+                <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="arm_wrist_v2"/>
+                <body name="arm_end_effector_link" pos="0.0323 0 -0.035" quat="0.683013 -0.183013 0.683013 -0.183013">
+                  <inertial pos="0 0 0" mass="0.2" diaginertia="0.001 0.001 0.001"/>
+                  <joint name="arm_wrist_2_end_effector_joint" pos="0 0 0" axis="0 0 1" range="-3.49066 3.49066" actuatorfrcrange="-100 100"/>
+                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.7 0.7 0.7 1" mesh="arm_jaw_gripper_v3"/>
+                  <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="arm_jaw_gripper_v3"/>
+                  <body name="arm_jaw_gripper_finger_right_link" pos="0.01724 0 0">
+                    <inertial pos="0 0 0" mass="0.05" diaginertia="0.001 0.001 0.001"/>
+                    <joint name="arm_jaw_gripper_finger_right_joint" pos="0 0 0" axis="-1 0 0" type="slide" range="-0.002 0.014" actuatorfrcrange="-20 20"/>
+                    <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.7 0.7 0.7 1" mesh="arm_jaw_gripper_finger_v3"/>
+                    <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="arm_jaw_gripper_finger_v3"/>
+                  </body>
+                  <body name="arm_jaw_gripper_finger_left_link" pos="-0.01724 0 0" quat="0 0 0 1">
+                    <inertial pos="0 0 0" mass="0.05" diaginertia="0.001 0.001 0.001"/>
+                    <joint name="arm_jaw_gripper_finger_left_joint" pos="0 0 0" axis="1 0 0" type="slide" range="-0.014 0.002" actuatorfrcrange="-20 20"/>
+                    <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.7 0.7 0.7 1" mesh="arm_jaw_gripper_finger_v3"/>
+                    <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="arm_jaw_gripper_finger_v3"/>
+                  </body>
+                  <body name="arm_tcp_link" pos="0 0 0.1615"/>
+                  <body name="arm_camera_link" pos="0.00247 0.04672 0.02386" quat="0.5 0.5 -0.5 0.5">
+                    <geom size="0.0175 0.0175 0.025" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0 0 1 1"/>
+                    <geom size="0.0175 0.0175 0.025" type="box" rgba="0 0 1 1"/>
+                    <body name="arm_camera_optical_frame" pos="0.0175 0 0" quat="0.5 0.5 0.5 0.5"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>
