@@ -1,0 +1,5 @@
+# Extra dependencies for scripts/build_assets.py only (regenerating assets/indomitus from the rover repo).
+# Not needed for training: the generated assets are committed.
+xacro==2.1.1
+trimesh==5.2.2
+fast_simplification==0.2.0

@@ -256,6 +256,16 @@ python -m rl.scripts.train --algo sac --noise-jitter 0.01 --total-steps 1000000
 python -m rl.scripts.evaluate --algo ppo --episodes 100
 ```
 
+### Panel Switch Task (Indomitus Arm + ERC Panel)
+Besides Meta-World, `rl/` contains a MuJoCo model of our Indomitus arm and the ERC panel (generated from the rover repo) with one SAC policy per switch kind. On randomized panel poses the policies flip toggles and rotary switches in 100% of episodes and breakers in ~50%. Setup, training and results are described in [rl/README.md](rl/README.md).
+
+```bash
+cd rl
+python -m scripts.check_panel_env
+python -m scripts.view_scene --mode scripted --kind all
+python -m scripts.train_panel --kind toggle --stage 0 --target-success 0.9
+```
+
 For complete RL documentation, see [rl/README.md](file:///c:/Users/Marko/personal/UCU/third_year/ai/project/robotic-arm-switch-controller/rl/README.md).
 
 ---

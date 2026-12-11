@@ -1,24 +1,29 @@
-"""Factory for wrapped Meta-World environments."""
+"""Factories for wrapped environments: Meta-World tasks and the Indomitus panel task."""
 from pathlib import Path
 
 import gymnasium as gym
-import metaworld  # noqa: F401  (importing registers the Meta-World envs in gymnasium)
 from stable_baselines3.common.monitor import Monitor
 from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv, VecEnv
 
-from src.wrappers import Float32Obs, IsSuccess, NoisyObjectPosition
+from src.wrappers import AdditiveReward, Float32Obs, IsSuccess, LeverAngleSuccess, NoisyObjectPosition
 
 
 def make_env(env_name: str, seed: int, noise_jitter: float = 0.0, noise_bias: float = 0.0,
-             **kwargs) -> gym.Env:
+             noise_axes: str = "xyz", reward_shaping: str | None = None, **kwargs) -> gym.Env:
     """Create a Meta-World task wrapped for SB3; `seed` selects the set of object positions."""
+    import metaworld  # noqa: F401  (importing registers the Meta-World envs in gymnasium)
+
     # The passive checker only warns about Meta-World's inexact bounds, which Float32Obs fixes
     env = gym.make(
         "Meta-World/MT1", env_name=env_name, seed=seed, disable_env_checker=True, **kwargs
     )
     env = Float32Obs(env)
     if noise_jitter or noise_bias:  # meters, see NoisyObjectPosition
-        env = NoisyObjectPosition(env, jitter=noise_jitter, bias=noise_bias)
+        env = NoisyObjectPosition(env, jitter=noise_jitter, bias=noise_bias, axes=noise_axes)
+    if reward_shaping == "additive":  # see AdditiveReward
+        env = AdditiveReward(env)
+    if env_name == "lever-pull-v3":  # same success rule for every reward version
+        env = LeverAngleSuccess(env)
     return IsSuccess(env)
 
 
@@ -45,3 +50,10 @@ def make_vec_env(
     env_fns = [env_fn(i) for i in range(n_envs)]
     # subprocesses = copies run on different CPU cores
     return SubprocVecEnv(env_fns) if subprocess else DummyVecEnv(env_fns)
+
+
+def make_panel_env(kind: str = "toggle", stage: int = 0, **kwargs) -> gym.Env:
+    """Create the Indomitus arm + ERC panel switch task (see src/panel_env.py) wrapped for SB3."""
+    from src.panel_env import PanelSwitchEnv
+
+    return IsSuccess(PanelSwitchEnv(kind=kind, stage=stage, **kwargs))
