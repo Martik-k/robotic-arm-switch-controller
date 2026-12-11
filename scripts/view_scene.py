@@ -8,8 +8,8 @@ Modes:
 
 Examples:
   python -m scripts.view_scene
-  python -m scripts.view_scene --mode scripted --level 4   # incl. breakers
-  python -m scripts.view_scene --mode policy --model models/sac_level0_seed0/best_model.zip --level 0
+  python -m scripts.view_scene --mode scripted --kind all --stage 2
+  python -m scripts.view_scene --mode policy --model models/sac_cartesian_toggle_s2/best_model.zip --kind toggle --stage 2
 
 Viewer controls: left drag rotate, right drag move, scroll zoom, double-click a body to select it,
 Ctrl + right drag pushes the selected body (e.g. a switch handle), Space pauses, Backspace resets.
@@ -24,7 +24,7 @@ import mujoco
 import mujoco.viewer
 import numpy as np
 
-from src.panel_env import LEVELS, PanelSwitchEnv
+from src.panel_env import KIND_TARGETS, STAGES, PanelSwitchEnv
 
 COLLISION_RGBA = (1.0, 0.2, 0.2, 0.5)
 
@@ -36,18 +36,15 @@ def show_collision_shapes(model: mujoco.MjModel) -> None:
             model.geom_rgba[g] = COLLISION_RGBA
 
 
-def make_actor(args, env: PanelSwitchEnv):
-    if args.mode == "scripted":
-        from src.scripted import ScriptedSwitchPolicy
+def make_env_and_actor(args):
+    """Return (env, reset callback, act(obs)); act is None in free mode."""
+    if args.mode == "free":
+        return PanelSwitchEnv(kind=args.kind, stage=args.stage), None, None
+    from scripts.evaluate import make_env_and_policy
 
-        policy = ScriptedSwitchPolicy(env)
-        return policy.reset, lambda obs: policy.act()
-    if args.mode == "policy":
-        from scripts.evaluate import load_policy
-
-        _, act = load_policy(str(args.model), env)
-        return (lambda: None), act
-    return None, None
+    spec = "scripted" if args.mode == "scripted" else str(args.model)
+    env, scripted, act = make_env_and_policy(spec, kind=args.kind, stage=args.stage)
+    return env, (scripted.reset if scripted else (lambda: None)), act
 
 
 def describe_switches(env: PanelSwitchEnv) -> str:
@@ -68,16 +65,16 @@ def describe_switches(env: PanelSwitchEnv) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--mode", choices=["free", "scripted", "policy"], default="free")
-    parser.add_argument("--level", type=int, default=0, choices=sorted(LEVELS))
+    parser.add_argument("--kind", default="all", choices=sorted(KIND_TARGETS))
+    parser.add_argument("--stage", type=int, default=2, choices=STAGES)
     parser.add_argument("--model", help="SB3 model .zip for --mode policy")
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
     if args.mode == "policy" and not args.model:
         parser.error("--mode policy needs --model")
 
-    env = PanelSwitchEnv(level=args.level)
+    env, reset_actor, act = make_env_and_actor(args)
     show_collision_shapes(env.model)
-    reset_actor, act = make_actor(args, env)
     m, d = env.model, env.data
 
     episode = 0
@@ -89,7 +86,7 @@ def main() -> None:
     with mujoco.viewer.launch_passive(m, d) as viewer:
         viewer.cam.lookat[:] = [0.05, -0.3, 0.2]
         viewer.cam.distance, viewer.cam.azimuth, viewer.cam.elevation = 1.2, -40, -20
-        last_print = 0.0
+        last_print, flipped = 0.0, False
         while viewer.is_running():
             start = time.time()
             with viewer.lock():
@@ -97,9 +94,11 @@ def main() -> None:
                     env._simulate()  # free mode: the sliders set the arm targets
                 else:
                     obs, _, terminated, truncated, info = env.step(act(obs))
+                    flipped = flipped or info["success"]
                     if terminated or truncated:
                         print(f"episode {episode}: target {info['target']} "
-                              f"{'SUCCESS' if info['success'] else 'fail'}")
+                              f"{'SUCCESS' if flipped else 'fail'}")
+                        flipped = False
                         time.sleep(1.0)
                         episode += 1
                         obs, info = env.reset(seed=args.seed + episode)
