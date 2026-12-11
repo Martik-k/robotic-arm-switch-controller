@@ -10,7 +10,7 @@ Steps:
   4. compile each URDF with MuJoCo and save it as MJCF into `assets/indomitus/`.
 
 The outputs are committed, so this script is only needed when the rover repo changes.
-Extra dependencies: `pip install -r requirements-assets.txt`.
+Extra dependencies: `pip install -r requirements/assets.txt`.
 """
 import argparse
 import re
