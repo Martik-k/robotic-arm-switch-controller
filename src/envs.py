@@ -15,8 +15,8 @@ def make_env(env_name: str, seed: int, **kwargs) -> gym.Env:
     return IsSuccess(Float32Obs(env))
 
 
-def make_panel_env(level: int = 0, **kwargs) -> gym.Env:
+def make_panel_env(kind: str = "toggle", stage: int = 0, **kwargs) -> gym.Env:
     """Create the Indomitus arm + ERC panel switch task (see src/panel_env.py) wrapped for SB3."""
     from src.panel_env import PanelSwitchEnv
 
-    return IsSuccess(PanelSwitchEnv(level=level, **kwargs))
+    return IsSuccess(PanelSwitchEnv(kind=kind, stage=stage, **kwargs))

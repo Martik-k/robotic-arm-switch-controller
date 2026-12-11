@@ -19,6 +19,7 @@ DAMPING = 0.05
 DEPTH_BIAS = 0.004      # fingertip deeper than the handle point, so it does not ride over it, m
 SMOOTHING = 0.6         # low-pass on actions; bang-bang commands saturate the motors
 PUSH_SPEED = 0.3        # slower near the thin handles to avoid tunneling
+CART_GAIN = 0.03        # m of position error per unit of Cartesian action
 
 
 class ScriptedSwitchPolicy:
@@ -33,6 +34,10 @@ class ScriptedSwitchPolicy:
     def _waypoint(self) -> np.ndarray:
         env = self.env
         h, t, n = env.handle_pos(), env.handle_tangent(), env.panel_normal()
+        # Side offset in the panel plane: a breaker lever tip also moves in depth, and an offset
+        # along its full tangent would put the waypoint inside the panel
+        t = t - (t @ n) * n
+        t /= np.linalg.norm(t) + 1e-9
         if self.phase == "approach":
             return h - SIDE_OFFSET * t + APPROACH_OFFSET * n
         if self.phase == "insert":
@@ -60,10 +65,14 @@ class ScriptedSwitchPolicy:
             self.phase = "push"
 
     def act(self) -> np.ndarray:
-        """Return a normalized action for the current env state."""
+        """Return a normalized action for the current env state, in the env's action mode."""
         env, m, d = self.env, self.env.model, self.env.data
         self._advance_phase()
         pos_err = self._waypoint() - env.tcp_pos()
+        limit = 1.0 if self.phase == "approach" else PUSH_SPEED
+        if env.action_mode == "cartesian":
+            # The env's IK keeps the gripper pointing into the panel
+            return np.r_[np.clip(pos_err / CART_GAIN, -limit, limit), 0.0].astype(np.float32)
 
         jacp = np.zeros((3, m.nv))
         jacr = np.zeros((3, m.nv))
@@ -76,7 +85,6 @@ class ScriptedSwitchPolicy:
         jac = np.vstack([jacp[:, cols], ORIENT_WEIGHT * jacr[:, cols]])
         err = np.concatenate([pos_err, ORIENT_WEIGHT * rot_err])
         dq = jac.T @ np.linalg.solve(jac @ jac.T + DAMPING ** 2 * np.eye(6), err)
-        limit = 1.0 if self.phase == "approach" else PUSH_SPEED
         action = np.clip(dq / env.action_scale, -limit, limit)
         self._prev = SMOOTHING * self._prev + (1.0 - SMOOTHING) * action
         return self._prev.astype(np.float32)

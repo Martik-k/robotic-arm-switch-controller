@@ -42,8 +42,9 @@ ARM_MASSES = {
     "arm_end_effector_link": (0.300, (0.0, 0.0, 0.06), 0.362),
 }
 
-# Panel face 0.45 m in front of the arm, bottom at the mount height
-PANEL_POS = np.array([0.05, -0.45, 0.02])
+# Panel face 0.55 m in front of the arm: every switch is reachable with the gripper pointing into
+# the panel and >= 0.5 rad from the joint limits (closer, the elbow runs into its limit)
+PANEL_POS = np.array([0.05, -0.55, 0.10])
 PANEL_YAW = np.pi  # panel front (local -y) faces the arm
 FLOOR_Z = -0.40
 
@@ -71,7 +72,8 @@ ROTARY_POINT = (0.0, -0.024, 0.022)
 # a real MCB lever sticks out of its slot and swings +-30 deg around horizontal
 BREAKER_RANGE = (np.radians(36.0), np.radians(96.0))
 BREAKER_OFFSET = (-0.001, -0.004, 0.0)
-BREAKER_BOX = ((0.006, -0.00585, 0.014), (0.007, 0.00255, 0.002))
+# Lever from z = 8 mm up (thicker than the 4 mm handle, so the jaw cannot tunnel through it)
+BREAKER_BOX = ((0.006, -0.00585, 0.012), (0.007, 0.00255, 0.004))
 BREAKER_POINT = (0.006, -0.006, 0.014)
 NUM_BREAKERS = 17
 
@@ -218,6 +220,16 @@ def _build_panel() -> mujoco.MjSpec:
     return panel
 
 
+def _look_at(pos, target, up=(0.0, 0.0, 1.0)) -> list:
+    """xyaxes of a MuJoCo camera at pos looking at target (a camera looks along its -z)."""
+    forward = np.asarray(target, float) - np.asarray(pos, float)
+    forward /= np.linalg.norm(forward)
+    x = np.cross(forward, up)
+    x /= np.linalg.norm(x)
+    y = np.cross(x, forward)
+    return [*x, *y]
+
+
 def build_scene() -> mujoco.MjSpec:
     """Return the full scene spec (arm + panel + floor + lights + cameras), not yet compiled."""
     spec = mujoco.MjSpec()
@@ -250,7 +262,11 @@ def build_scene() -> mujoco.MjSpec:
 
     world.add_camera(name="overview", pos=[0.75, 0.45, 0.55], xyaxes=[-0.6, 0.8, 0, -0.35, -0.26, 0.9], fovy=55)
     world.add_camera(name="side", pos=[1.0, -0.35, 0.15], xyaxes=[0, 1, 0, -0.1, 0, 1], fovy=50)
-    world.add_camera(name="panel_front", pos=[0.05, -0.05, 0.12], xyaxes=[-1, 0, 0, 0, 0.1, 1], fovy=60)
+    world.add_camera(name="panel_front", pos=[0.05, -0.12, 0.22], xyaxes=[-1, 0, 0, 0, 0.1, 1], fovy=60)
+    # Close-up of the switches from the side, for videos
+    closeup_pos = [0.42, -0.22, 0.48]
+    world.add_camera(name="closeup", pos=closeup_pos, xyaxes=_look_at(closeup_pos, [0.05, -0.53, 0.30]),
+                     fovy=50)
     return spec
 
 
