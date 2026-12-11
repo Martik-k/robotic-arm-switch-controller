@@ -1,9 +1,9 @@
-"""Train SAC or PPO on the panel switch task (run with `python -m scripts.train`).
+"""Train SAC or PPO on the panel switch task (run with `python -m scripts.train_panel`).
 
 Examples:
-  python -m scripts.train --kind toggle --stage 0 --steps 300000
+  python -m scripts.train_panel --kind toggle --stage 0 --steps 300000
   # curriculum: continue from the previous stage's best model, stop at a wall-clock deadline
-  python -m scripts.train --kind toggle --stage 1 --init models/sac_cartesian_toggle_s0/best_model.zip --until 07:30
+  python -m scripts.train_panel --kind toggle --stage 1 --init models/sac_cartesian_toggle_s0/best_model.zip --until 07:30
 
 Outputs: models/<run>/ (best_model.zip by eval success, final_model.zip, checkpoints, config.json,
 evaluations.npz) and TensorBoard logs in runs/ (`tensorboard --logdir runs`).

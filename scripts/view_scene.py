@@ -40,7 +40,7 @@ def make_env_and_actor(args):
     """Return (env, reset callback, act(obs)); act is None in free mode."""
     if args.mode == "free":
         return PanelSwitchEnv(kind=args.kind, stage=args.stage), None, None
-    from scripts.evaluate import make_env_and_policy
+    from scripts.evaluate_panel import make_env_and_policy
 
     spec = "scripted" if args.mode == "scripted" else str(args.model)
     env, scripted, act = make_env_and_policy(spec, kind=args.kind, stage=args.stage)

@@ -1,8 +1,8 @@
 """Evaluate a trained model or the scripted IK baseline on the panel task.
 
 Examples:
-  python -m scripts.evaluate --policy scripted --kind all --stage 2 --episodes 240
-  python -m scripts.evaluate --policy models/sac_cartesian_toggle_s2/best_model.zip --kind toggle --stage 2 --video
+  python -m scripts.evaluate_panel --policy scripted --kind all --stage 2 --episodes 240
+  python -m scripts.evaluate_panel --policy models/sac_cartesian_toggle_s2/best_model.zip --kind toggle --stage 2 --video
 
 Prints the success rate per target switch, mean episode length of successful episodes, how often
 the arm touched the panel body or disturbed another switch, and the peak motor torques per joint

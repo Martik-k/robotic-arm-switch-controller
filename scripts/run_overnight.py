@@ -21,8 +21,8 @@ from pathlib import Path
 
 import numpy as np
 
-from scripts.evaluate import evaluate, record_showcase
-from scripts.train import parse_deadline
+from scripts.evaluate_panel import evaluate, record_showcase
+from scripts.train_panel import parse_deadline
 from src.scene import ARM_JOINTS, ARM_TORQUE_LIMIT
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -51,7 +51,7 @@ def eval_curve(run: str) -> list:
 
 
 def train(run: str, args: list, until_ts: float, attempts: int = 2) -> bool:
-    cmd = [sys.executable, "-m", "scripts.train", "--run-name", run, "--until-ts", str(until_ts), *args]
+    cmd = [sys.executable, "-m", "scripts.train_panel", "--run-name", run, "--until-ts", str(until_ts), *args]
     for attempt in range(1, attempts + 1):
         set_status(run, state="running", attempt=attempt, until=time.strftime("%H:%M", time.localtime(until_ts)))
         with open(LOGS / f"{run}.log", "a") as log:

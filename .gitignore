@@ -220,9 +220,19 @@ __marimo__/
 plan.md
 desicions.md
 
-# Training outputs and cached rover repo
+# Training runs: models, checkpoints, vec_normalize.pkl, TensorBoard logs
 runs/
+
+# Panel task outputs and cached rover repo
 models/
 .cache/
 results/*.mp4
 logs/
+
+# Local notes and exploration, not shared
+docs/rl-training-guidelines.md
+scripts/inspect_task.py
+docs/progress.md
+docs/speaker-notes.md
+results/plots/
+scripts/plot_results.py

@@ -52,7 +52,7 @@ obs, info = env.reset(seed=0, options={"target": "panel_switch_4_joint"})  # tar
   Commands pass through a first-order low-pass filter (applied = 0.5 × previous + 0.5 × new), like the Butterworth smoothing filter MoveIt Servo runs on the real arm (`arm_bringup/launch/arm.launch.py`). Joint targets move at most 0.04 rad per 0.04 s step (the arm's 1 rad/s command speed limit) and stay within 0.06 rad of the measured joint position: enough servo force to turn a switch, and no lag that is later made up with a lunge.
 * **Observation** (34 + action size): normalized joint positions and velocities, TCP position and pointing direction, target handle position now and at the goal, switch progress, switch kind, panel normal, previous action. The layout is in the `src/panel_env.py` docstring.
 * **Start**: `START_QPOS`, TCP 0.15 m in front of the panel centre with the gripper pointing into the panel (to be taught on the real arm as a "pre-panel" pose).
-* **Reward**: potential-based shaping `0.99·φ(s') − φ(s)` with `φ = 10·(1 − tanh(3·d)) + 20·progress` (d: TCP to handle), + 50 on success, − penalties for action size and change, TCP acceleration (jerk), gripper twisting, motor torque relative to its limit, touching the panel body, self-collision and each newly disturbed switch (`RewardWeights`; `--action-rate-weight` and `--torque-weight` in `scripts.train` raise the smoothness penalties). Only getting closer and turning the switch pay, so hovering at the handle earns nothing and no bonus for speed is needed. Earlier versions got this wrong twice: a per-step reach reward taught the agent to hover, and a bonus per step saved taught it to lunge at the handle.
+* **Reward**: potential-based shaping `0.99·φ(s') − φ(s)` with `φ = 10·(1 − tanh(3·d)) + 20·progress` (d: TCP to handle), + 50 on success, − penalties for action size and change, TCP acceleration (jerk), gripper twisting, motor torque relative to its limit, touching the panel body, self-collision and each newly disturbed switch (`RewardWeights`; `--action-rate-weight` and `--torque-weight` in `scripts.train_panel` raise the smoothness penalties). Only getting closer and turning the switch pay, so hovering at the handle earns nothing and no bonus for speed is needed. Earlier versions got this wrong twice: a per-step reach reward taught the agent to hover, and a bonus per step saved taught it to lunge at the handle.
 * **Info**: `success`, `progress`, `distance`, `panel_contact`, `self_collision`, `disturbed`, `motor_torque` (N·m per joint, PD + gravity, as the real motors report) and `torque_ratio` (fraction of the motor limit).
 * **Episode**: ends on success (switch past 90 % of its travel) or after 250 steps (10 s).
 * **Workspace**: in Cartesian mode the TCP is kept in a box in front of the panel (±0.2 m across, up to 0.3 m from the face), which also suits the real arm as a safety limit.
@@ -67,8 +67,8 @@ Key `3` shows the collision shapes (red) and sites, key `1` hides the visual mes
 
 Train one stage (SAC on GPU), or the whole curriculum for all kinds in parallel until a deadline:
 ```bash
-python -m scripts.train --kind toggle --stage 0 --target-success 0.9
-python -m scripts.train --kind toggle --stage 1 --init models/sac_cartesian_toggle_s0/best_model.zip --until 07:30
+python -m scripts.train_panel --kind toggle --stage 0 --target-success 0.9
+python -m scripts.train_panel --kind toggle --stage 1 --init models/sac_cartesian_toggle_s0/best_model.zip --until 07:30
 python -m scripts.run_overnight --until 08:00     # progress: logs/overnight_status.json
 tensorboard --logdir runs                         # rollout/success_rate, eval/success_rate
 ```
@@ -76,8 +76,8 @@ tensorboard --logdir runs                         # rollout/success_rate, eval/s
 
 Evaluate a model, or the scripted IK baseline, and save videos to `results/`:
 ```bash
-python -m scripts.evaluate --policy models/sac_cartesian_toggle_s2/best_model.zip --kind toggle --stage 2 --episodes 100 --video
-python -m scripts.evaluate --policy scripted --kind all --stage 2 --episodes 240
+python -m scripts.evaluate_panel --policy models/sac_cartesian_toggle_s2/best_model.zip --kind toggle --stage 2 --episodes 100 --video
+python -m scripts.evaluate_panel --policy scripted --kind all --stage 2 --episodes 240
 ```
 The report also lists the mean action change (smoothness) and the peak motor torque per joint against the motor limits.
 
