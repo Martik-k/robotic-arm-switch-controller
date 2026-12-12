@@ -28,6 +28,14 @@ import time
 from pathlib import Path
 from typing import Any
 
+# Ensure sibling modules (e.g. spatial.py) resolve regardless of working directory
+_SRC_DIR = Path(__file__).resolve().parent
+_PERCEPTION_DIR = _SRC_DIR.parent
+if str(_SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(_SRC_DIR))
+
+from spatial import SwitchLocalizer
+
 # Configure structured logging
 logging.basicConfig(
     level=logging.INFO,
@@ -105,6 +113,12 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Save structured robotics telemetry payload to JSON.",
     )
+    parser.add_argument(
+        "--specs-config",
+        type=str,
+        default=None,
+        help="Path to switch physical dimensions YAML (defaults to perception/configs/switch_specs.yaml).",
+    )
     return parser.parse_args()
 
 
@@ -142,7 +156,9 @@ def find_default_weights(requested_weights: str | None, project_root: Path) -> P
         return weights_path
 
     candidates = [
+        project_root / "perception" / "models" / "best.pt",
         project_root / "models" / "best.pt",
+        _PERCEPTION_DIR / "models" / "best.pt",
         project_root / "runs" / "detect" / "switches_baseline" / "weights" / "best.pt",
         project_root / "runs" / "detect" / "switches_baseline" / "weights" / "last.pt",
     ]
@@ -155,8 +171,29 @@ def find_default_weights(requested_weights: str | None, project_root: Path) -> P
     raise FileNotFoundError(
         "No fine-tuned model checkpoint found. Searched candidate locations:\n"
         f"{searched_list}\n\n"
-        "Please train a model first using: python src/train.py"
+        "Please train a model first using: python perception/src/train.py"
     )
+
+
+def find_default_specs_config(requested_config: str | None, project_root: Path) -> Path | None:
+    """Locate switch physical dimensions YAML configuration."""
+    if requested_config:
+        cfg_path = Path(requested_config)
+        if not cfg_path.is_absolute():
+            cfg_path = project_root / cfg_path
+        if not cfg_path.exists():
+            raise FileNotFoundError(f"Switch specs config file not found: {cfg_path}")
+        return cfg_path
+
+    candidates = [
+        project_root / "perception" / "configs" / "switch_specs.yaml",
+        project_root / "configs" / "switch_specs.yaml",
+        _PERCEPTION_DIR / "configs" / "switch_specs.yaml",
+    ]
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate
+    return None
 
 
 class SwitchDetector:
@@ -173,6 +210,8 @@ class SwitchDetector:
         iou_threshold: float = 0.45,
         imgsz: int = 640,
         device: str | None = None,
+        specs_config_path: str | Path | None = None,
+        enable_spatial: bool = True,
     ) -> None:
         """Initialize the SwitchDetector.
 
@@ -182,6 +221,8 @@ class SwitchDetector:
             iou_threshold: Non-Maximum Suppression (NMS) IoU overlap threshold.
             imgsz: Resolution for model inference.
             device: Compute device ('0', 'cpu', etc.).
+            specs_config_path: Path to YAML config with physical switch sizes and camera params.
+            enable_spatial: Whether to compute 3D coordinates and distance from switch sizes.
         """
         from ultralytics import YOLO
 
@@ -190,6 +231,16 @@ class SwitchDetector:
         self.iou_threshold = iou_threshold
         self.imgsz = imgsz
         self.device = resolve_device(device)
+
+        self.localizer: SwitchLocalizer | None = None
+        if enable_spatial:
+            resolved_specs = (
+                Path(specs_config_path)
+                if specs_config_path is not None
+                else find_default_specs_config(None, Path.cwd())
+            )
+            if resolved_specs is not None:
+                self.localizer = SwitchLocalizer(resolved_specs)
 
         logger.info(f"Initializing SwitchDetector with checkpoint: {self.weights_path}")
         logger.info(f"Execution device: {self.device} | conf={self.conf_threshold} | iou={self.iou_threshold}")
@@ -260,7 +311,12 @@ class SwitchDetector:
             h_norm = (y2 - y1) / h_img
 
             # Build robotics telemetry payload matching ERC project specification
-            telemetry_entry = {
+            spatial_info = (
+                self.localizer.estimate(cls_name, [x1, y1, x2, y2], w_img, h_img)
+                if self.localizer is not None
+                else None
+            )
+            telemetry_entry: dict[str, Any] = {
                 "class_name": cls_name,
                 "class_id": cls_id,
                 "confidence": round(conf, 4),
@@ -272,6 +328,9 @@ class SwitchDetector:
                     round(w_norm, 4),
                     round(h_norm, 4),
                 ],
+                "depth_z_m": spatial_info["depth_z_m"] if spatial_info else None,
+                "distance_m": spatial_info["distance_m"] if spatial_info else None,
+                "position_camera_m": spatial_info["position_camera_m"] if spatial_info else None,
             }
             detections.append(telemetry_entry)
 
@@ -303,7 +362,9 @@ class SwitchDetector:
 
                 # Draw state label badge
                 state_tag = "ON" if cls_id == 1 else "OFF"
-                label_text = f"{cls_name} [{state_tag}] {conf:.2f}"
+                dist_val = telemetry_entry.get("distance_m")
+                dist_str = f" | {dist_val:.2f}m" if dist_val is not None else ""
+                label_text = f"{cls_name} [{state_tag}] {conf:.2f}{dist_str}"
                 (txt_w, txt_h), baseline = cv2.getTextSize(
                     label_text, cv2.FONT_HERSHEY_SIMPLEX, fontScale=0.55, thickness=1
                 )
@@ -392,8 +453,14 @@ def run_image_inference(
 
     # Log detections summary
     for idx, d in enumerate(telemetry, 1):
+        spatial_str = (
+            f" | dist={d['distance_m']:.3f}m, xyz_cam={d['position_camera_m']}"
+            if d.get("distance_m") is not None
+            else ""
+        )
         logger.info(
-            f"  Det #{idx}: {d['class_name']} (conf={d['confidence']:.2f}) at center={d['bbox_center']}"
+            f"  Det #{idx}: {d['class_name']} (conf={d['confidence']:.2f}) "
+            f"at center={d['bbox_center']}{spatial_str}"
         )
 
     if show:
@@ -553,6 +620,7 @@ def main() -> None:
     project_root = Path.cwd()
 
     weights_path = find_default_weights(args.weights, project_root)
+    specs_config_path = find_default_specs_config(args.specs_config, project_root)
     output_dir = Path(args.save_dir)
     if not output_dir.is_absolute():
         output_dir = project_root / output_dir
@@ -563,6 +631,7 @@ def main() -> None:
         iou_threshold=args.iou,
         imgsz=args.imgsz,
         device=args.device,
+        specs_config_path=specs_config_path,
     )
 
     # Disambiguate source input

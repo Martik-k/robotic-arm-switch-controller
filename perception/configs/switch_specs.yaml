@@ -1,0 +1,52 @@
+# ==============================================================================
+# Switch Physical Dimensions & Camera Spatial Configuration
+# European Rover Challenge (ERC) - Maintenance Task (Autonomous Robotic Arm)
+# ==============================================================================
+# Keep this separate from switches.yaml so Ultralytics YOLO dataset validation
+# stays untouched and physical measurements remain easy to edit or extend.
+
+camera:
+  # Option A: Approximate intrinsics via Horizontal Field of View (degrees).
+  # Used automatically whenever calibrated fx/fy below are null.
+  hfov_deg: 60.0
+
+  # Option B: Calibrated pinhole camera intrinsics (pixels).
+  # Set fx and fy (e.g. from OpenCV checkerboard calibration) to override hfov_deg.
+  fx: null
+  fy: null
+  cx: null
+  cy: null
+  # Resolution [width, height] at which fx, fy, cx, cy were calibrated.
+  # Intrinsics automatically scale if runtime video/image resolution differs.
+  reference_resolution: [1920, 1080]
+
+estimation:
+  # How to combine width-based (Z_w) and height-based (Z_h) depth estimates:
+  #   - "min_axis": min(Z_w, Z_h) -> picks the un-foreshortened axis under angled views (recommended)
+  #   - "mean"    : (Z_w + Z_h) / 2.0
+  #   - "width"   : Z_w only
+  #   - "height"  : Z_h only
+  mode: "min_axis"
+
+# Physical bounding-box sizes in meters, keyed by YOLO class_name (from switches.yaml).
+# To add a new switch type, simply add a new entry matching its YOLO class name.
+switches:
+  main_off:
+    width_m: 0.10       # 10 cm
+    height_m: 0.10      # 10 cm
+    switch_type: "rotary_isolator"
+    state: "off"
+
+  main_on:
+    width_m: 0.10       # 10 cm
+    height_m: 0.10      # 10 cm
+    switch_type: "rotary_isolator"
+    state: "on"
+
+  # Example template for adding new panel elements:
+  # breaker_off:
+  #   width_m: 0.025
+  #   height_m: 0.070
+  #   switch_type: "circuit_breaker"
+  #   state: "off"
+
