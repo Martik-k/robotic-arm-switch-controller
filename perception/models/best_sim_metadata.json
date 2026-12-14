@@ -1,0 +1,22 @@
+{
+  "model_file": "best_sim.pt",
+  "deployed_at": "2026-12-12T15:15:33.941179",
+  "source_checkpoint": "runs/detect/switches_sim/weights/best.pt",
+  "target_classes": {
+    "0": "main_off",
+    "1": "main_on",
+    "2": "toggle_off",
+    "3": "toggle_on",
+    "4": "breaker_off",
+    "5": "breaker_on"
+  },
+  "training_parameters": {
+    "epochs": 60,
+    "batch": 16,
+    "imgsz": 640,
+    "device": "0",
+    "model_type": "yolov8n.pt",
+    "fliplr": 0.0,
+    "flipud": 0.0
+  }
+}

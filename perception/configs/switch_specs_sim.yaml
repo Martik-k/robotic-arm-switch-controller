@@ -1,0 +1,54 @@
+# ==============================================================================
+# Simulated Switch Physical Dimensions & MuJoCo Wrist Camera Configuration
+# European Rover Challenge (ERC) - Maintenance Task (Autonomous Robotic Arm)
+# ==============================================================================
+# Matches MuJoCo `camera="wrist"` (fovy = 70 deg on 640x480 -> fx = fy = 342.7556)
+# and exact STL mesh spans from `rl/assets/indomitus/panel.xml`.
+
+camera:
+  hfov_deg: 86.0274
+  fx: 342.7556
+  fy: 342.7556
+  cx: 320.0
+  cy: 240.0
+  reference_resolution: [640, 480]
+
+estimation:
+  mode: "min_axis"
+
+switches:
+  main_off:
+    width_m: 0.0650
+    height_m: 0.0650
+    switch_type: "rotary"
+    state: "off"
+
+  main_on:
+    width_m: 0.0650
+    height_m: 0.0650
+    switch_type: "rotary"
+    state: "on"
+
+  toggle_off:
+    width_m: 0.0286
+    height_m: 0.0381
+    switch_type: "toggle"
+    state: "off"
+
+  toggle_on:
+    width_m: 0.0381
+    height_m: 0.0286
+    switch_type: "toggle"
+    state: "on"
+
+  breaker_off:
+    width_m: 0.0140
+    height_m: 0.0167
+    switch_type: "breaker"
+    state: "off"
+
+  breaker_on:
+    width_m: 0.0140
+    height_m: 0.0110
+    switch_type: "breaker"
+    state: "on"

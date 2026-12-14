@@ -1,0 +1,90 @@
+{
+  "episodes": 25,
+  "stage": 2,
+  "single_view": {
+    "normal_err_deg_mean": 11.208,
+    "all": {
+      "recall": 0.5483,
+      "state_acc": 0.7994,
+      "handle_3d_mean_mm": 56.08,
+      "handle_3d_median_mm": 62.59,
+      "handle_3d_p90_mm": 86.65,
+      "depth_mean_mm": 41.96,
+      "inplane_mean_mm": 35.51,
+      "goal_3d_mean_mm": 55.94
+    },
+    "rotary": {
+      "recall": 1.0,
+      "state_acc": 1.0,
+      "handle_3d_mean_mm": 15.45,
+      "handle_3d_median_mm": 14.1,
+      "handle_3d_p90_mm": 25.05,
+      "depth_mean_mm": 14.79,
+      "inplane_mean_mm": 3.62,
+      "goal_3d_mean_mm": 16.2
+    },
+    "toggle": {
+      "recall": 0.968,
+      "state_acc": 0.8595,
+      "handle_3d_mean_mm": 43.18,
+      "handle_3d_median_mm": 39.34,
+      "handle_3d_p90_mm": 65.97,
+      "depth_mean_mm": 32.56,
+      "inplane_mean_mm": 26.05,
+      "goal_3d_mean_mm": 48.67
+    },
+    "breaker": {
+      "recall": 0.3718,
+      "state_acc": 0.6899,
+      "handle_3d_mean_mm": 78.81,
+      "handle_3d_median_mm": 81.14,
+      "handle_3d_p90_mm": 88.28,
+      "depth_mean_mm": 57.76,
+      "inplane_mean_mm": 52.85,
+      "goal_3d_mean_mm": 74.07
+    }
+  },
+  "two_view_stereo": {
+    "normal_err_deg_mean": 0.498,
+    "all": {
+      "recall": 0.9983,
+      "state_acc": 1.0,
+      "handle_3d_mean_mm": 2.02,
+      "handle_3d_median_mm": 1.54,
+      "handle_3d_p90_mm": 3.77,
+      "depth_mean_mm": 0.81,
+      "inplane_mean_mm": 1.7,
+      "goal_3d_mean_mm": 2.04
+    },
+    "rotary": {
+      "recall": 0.98,
+      "state_acc": 1.0,
+      "handle_3d_mean_mm": 1.7,
+      "handle_3d_median_mm": 1.15,
+      "handle_3d_p90_mm": 2.64,
+      "depth_mean_mm": 0.76,
+      "inplane_mean_mm": 1.45,
+      "goal_3d_mean_mm": 1.75
+    },
+    "toggle": {
+      "recall": 1.0,
+      "state_acc": 1.0,
+      "handle_3d_mean_mm": 3.49,
+      "handle_3d_median_mm": 2.92,
+      "handle_3d_p90_mm": 5.86,
+      "depth_mean_mm": 0.78,
+      "inplane_mean_mm": 3.28,
+      "goal_3d_mean_mm": 3.52
+    },
+    "breaker": {
+      "recall": 1.0,
+      "state_acc": 1.0,
+      "handle_3d_mean_mm": 1.63,
+      "handle_3d_median_mm": 1.3,
+      "handle_3d_p90_mm": 2.74,
+      "depth_mean_mm": 0.83,
+      "inplane_mean_mm": 1.26,
+      "goal_3d_mean_mm": 1.64
+    }
+  }
+}

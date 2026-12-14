@@ -58,6 +58,7 @@ fixed_videos/
 images/
 extracted_images/
 data/images/
+data_sim/
 *.cache
 
 # Keep dataset documentation and structure
@@ -68,6 +69,7 @@ data/images/
 # ------------------------------------------------------------------------------
 # Local visualization and label verification outputs
 results/
+debug_outputs/
 tempCodeRunnerFile.py
 
 # ------------------------------------------------------------------------------
@@ -159,8 +161,26 @@ desicions.md
 # Training runs: models, checkpoints, vec_normalize.pkl, TensorBoard logs
 runs/
 
-# Panel task outputs and cached rover repo
+# Panel task outputs, production checkpoints, and cached rover repo
 models/
+!perception/models/
+!perception/models/best*.pt
+!perception/models/*.json
+!perception/results/
+!perception/results/*.png
+!perception/results/*.jpg
+!rl/models/
+!rl/models/*/
+!rl/models/*/best_model.zip
+!rl/models/*/config.json
+!rl/results/
+!rl/results/*.png
+!rl/results/*.json
+!rl/results/*.md
+!rl/results/*.csv
+!rl/results/videos/
+!rl/results/videos/*.mp4
+rl/results/train/
 .cache/
 results/*.mp4
 logs/

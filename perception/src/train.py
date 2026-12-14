@@ -109,6 +109,12 @@ def parse_args() -> argparse.Namespace:
         default=4,
         help="Number of dataloader worker processes (set 0 if debugging on Windows).",
     )
+    parser.add_argument(
+        "--output-name",
+        type=str,
+        default="best.pt",
+        help="Deployed checkpoint filename in perception/models/ (e.g. best.pt or best_sim.pt).",
+    )
     return parser.parse_args()
 
 
@@ -149,26 +155,37 @@ def resolve_device(requested_device: str | None) -> str:
     return "cpu"
 
 
-def ensure_dataset_ready(data_config_path: Path) -> None:
+def ensure_dataset_ready(data_config_path: Path) -> dict[int, str]:
     """Verify that dataset configuration and image splits exist before training."""
+    import yaml
+
     if not data_config_path.exists():
         raise FileNotFoundError(
             f"Dataset configuration file not found: {data_config_path}. "
             "Please ensure 'configs/switches.yaml' exists."
         )
 
-    # Check project-relative data split directories
-    project_root = data_config_path.resolve().parent.parent
-    train_dir = project_root / "data" / "images" / "train"
-    val_dir = project_root / "data" / "images" / "val"
+    raw_cfg = yaml.safe_load(data_config_path.read_text(encoding="utf-8")) or {}
+    names_raw = raw_cfg.get("names") or {0: "main_off", 1: "main_on"}
+    if isinstance(names_raw, list):
+        target_classes = {i: str(n) for i, n in enumerate(names_raw)}
+    else:
+        target_classes = {int(k): str(v) for k, v in names_raw.items()}
 
+    dataset_rel = Path(str(raw_cfg.get("path", "data")))
+    repo_root = Path(__file__).resolve().parent.parent.parent
+    data_root = dataset_rel if dataset_rel.is_absolute() else (Path.cwd() / dataset_rel)
+    if not data_root.exists():
+        data_root = repo_root / dataset_rel
+
+    train_dir = data_root / str(raw_cfg.get("train", "images/train"))
     if not train_dir.exists() or not any(train_dir.iterdir()):
         logger.warning(
             f"Training image directory '{train_dir}' is missing or empty. "
             "Checking whether 'scripts/prepare_dataset.py' needs to be run..."
         )
-        prep_script = project_root / "scripts" / "prepare_dataset.py"
-        if prep_script.exists():
+        prep_script = Path(__file__).resolve().parent.parent / "scripts" / "prepare_dataset.py"
+        if prep_script.exists() and dataset_rel == Path("data"):
             logger.info("Executing 'scripts/prepare_dataset.py' to generate 'data/' splits...")
             import subprocess
 
@@ -177,6 +194,7 @@ def ensure_dataset_ready(data_config_path: Path) -> None:
                 logger.error(f"Dataset preparation failed: {result.stderr}")
             else:
                 logger.info("Dataset prepared successfully.")
+    return target_classes
 
 
 def deploy_checkpoint(
@@ -184,6 +202,7 @@ def deploy_checkpoint(
     deployment_dir: Path,
     model_name: str,
     training_args: dict[str, Any],
+    target_classes: dict[int, str] | None = None,
 ) -> Path:
     """Copy the best checkpoint to the production deployment directory.
 
@@ -213,12 +232,13 @@ def deploy_checkpoint(
     logger.info(f"Production model successfully deployed: {best_source} -> {deployed_target}")
 
     # Write deployment metadata JSON
-    metadata_path = deployment_dir / "model_metadata.json"
+    meta_stem = "model_metadata" if model_name == "best.pt" else f"{Path(model_name).stem}_metadata"
+    metadata_path = deployment_dir / f"{meta_stem}.json"
     metadata = {
         "model_file": model_name,
         "deployed_at": datetime.now().isoformat(),
         "source_checkpoint": str(best_source),
-        "target_classes": {0: "main_off", 1: "main_on"},
+        "target_classes": target_classes or {0: "main_off", 1: "main_on"},
         "training_parameters": training_args,
     }
     metadata_path.write_text(json.dumps(metadata, indent=2), encoding="utf-8")
@@ -245,7 +265,7 @@ def train() -> None:
     logger.info(f"Image resolution : {args.imgsz}x{args.imgsz}")
 
     # Verify dataset readiness
-    ensure_dataset_ready(data_config)
+    target_classes = ensure_dataset_ready(data_config)
 
     # Determine execution device
     device = resolve_device(args.device)
@@ -305,15 +325,16 @@ def train() -> None:
     logger.info("Starting model fine-tuning with domain-specific augmentation constraints...")
     results = model.train(**training_kwargs)
 
-    # Artifact management: deploy best.pt into models/
+    # Artifact management: deploy checkpoint into perception/models/
     run_save_dir = Path(model.trainer.save_dir) if hasattr(model, "trainer") else Path(args.project) / args.name
     weights_dir = run_save_dir / "weights"
-    models_dir = project_root / "models"
+    perception_dir = Path(__file__).resolve().parent.parent
+    models_dir = perception_dir / "models"
 
     deployed_path = deploy_checkpoint(
         source_weights_dir=weights_dir,
         deployment_dir=models_dir,
-        model_name="best.pt",
+        model_name=args.output_name,
         training_args={
             "epochs": args.epochs,
             "batch": args.batch,
@@ -323,6 +344,7 @@ def train() -> None:
             "fliplr": 0.0,
             "flipud": 0.0,
         },
+        target_classes=target_classes,
     )
 
     logger.info("=" * 70)

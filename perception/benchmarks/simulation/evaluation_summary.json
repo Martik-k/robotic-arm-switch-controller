@@ -1,0 +1,87 @@
+{
+  "weights": "perception/models/best_sim.pt",
+  "dataset_config": "perception/configs/switches_sim.yaml",
+  "split": "val",
+  "imgsz": 640,
+  "conf_threshold": 0.25,
+  "iou_threshold": 0.6,
+  "overall_metrics": {
+    "precision": 0.994732032718577,
+    "recall": 0.9966482736170899,
+    "map50": 0.9949327236171294,
+    "map": 0.922598354433564
+  },
+  "per_class_metrics": [
+    {
+      "id": 0,
+      "name": "main_off",
+      "precision": 0.9906234282258273,
+      "recall": 0.9911504424778761,
+      "map50": 0.9898361517567685,
+      "map": 0.971421619491889
+    },
+    {
+      "id": 1,
+      "name": "main_on",
+      "precision": 0.9920326292186855,
+      "recall": 1.0,
+      "map50": 1.0,
+      "map": 0.970202357861836
+    },
+    {
+      "id": 2,
+      "name": "toggle_off",
+      "precision": 0.9956312073206921,
+      "recall": 1.0,
+      "map50": 0.9999230991060272,
+      "map": 0.9303209870038941
+    },
+    {
+      "id": 3,
+      "name": "toggle_on",
+      "precision": 0.9936180664396184,
+      "recall": 0.9962049335863378,
+      "map50": 0.9899292786421496,
+      "map": 0.9313288138156219
+    },
+    {
+      "id": 4,
+      "name": "breaker_off",
+      "precision": 0.9994639050586691,
+      "recall": 0.9959088438160539,
+      "map50": 0.9900990099009901,
+      "map": 0.8836299951189213
+    },
+    {
+      "id": 5,
+      "name": "breaker_on",
+      "precision": 0.9970229600479696,
+      "recall": 0.9966254218222722,
+      "map50": 0.9998088022968409,
+      "map": 0.8486863533092215
+    }
+  ],
+  "speed_ms": {
+    "preprocess": 0.3872755400152528,
+    "inference": 3.0000879840154084,
+    "loss": 0.0027427959867054597,
+    "postprocess": 0.5224075640217052
+  },
+  "artifact_dir": "perception/benchmarks/simulation",
+  "artifacts": [
+    "perception/benchmarks/simulation/BoxPR_curve.png",
+    "perception/benchmarks/simulation/BoxF1_curve.png",
+    "perception/benchmarks/simulation/confusion_matrix.png",
+    "perception/benchmarks/simulation/confusion_matrix_normalized.png",
+    "perception/benchmarks/simulation/training_results.png",
+    "perception/benchmarks/simulation/val_batch0_labels.jpg",
+    "perception/benchmarks/simulation/val_batch0_pred.jpg"
+  ],
+  "dataset_summary": {
+    "train_images": 1200,
+    "val_images": 250,
+    "val_instances": 4907,
+    "total_annotated_instances": 28746,
+    "classes": 6
+  }
+}

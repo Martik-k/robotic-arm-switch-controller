@@ -1,30 +1,31 @@
-# Robotic Arm Switch Controller
+# Robotic Arm Switch Controller — Reinforcement Learning & Closed-Loop Simulation
 
-An autonomous control system for a 6-DOF robotic arm designed for the Maintenance Task (ERC 2026). It combines computer vision (YOLO) for object localization and reinforcement learning (RL) for precise switch manipulation on a control panel.
+An autonomous control system for the 6-DOF **Indomitus** robotic arm designed for the **Maintenance Task (ERC 2026)**. It combines wrist-camera computer vision (**6-class YOLOv8n + Active 2-View Stereo Triangulation**) for 3D switch localization and **Soft Actor-Critic (SAC)** in MuJoCo for smooth, closed-loop switch manipulation.
 
 ## Approach
-* **Perception:** YOLO family models (YOLO-MS) for bounding box detection and switch state classification.
-* **Action:** RL agent (PPO/SAC) in the MuJoCo environment for continuous control of joint angles.
+* **Perception:** Fine-tuned 6-class **YOLOv8n** (`../perception/models/best_sim.pt`) + active 2-view vertical wrist stereo & RANSAC wall-plane fitting (`src/perception_bridge.py`, `2.02 mm` mean 3D handle error).
+* **Action:** Curriculum-trained **Cartesian SAC** specialists (`rotary`, `toggle`, `breaker`) in MuJoCo (`src/panel_env.py`), paired with `LatchedSwitchTracker` (`src/perception_wrapper.py`), minimum-jerk quintic transitions, and closed-loop YOLOv8n visual verification.
 
 ## Setup
-Requirements: Linux, Python 3.12, an NVIDIA GPU with a driver supporting CUDA 13 (for SAC; PPO runs on CPU).
+Requirements: Linux (or WSL2 Ubuntu), Python 3.12, an NVIDIA GPU with CUDA support (for SAC training & fast YOLO rendering; evaluation also runs on CPU).
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements/rl.txt   # from the repository root
+pip install ultralytics opencv-python
 ```
 
-All versions in `requirements/rl.txt` are pinned (verified combination: metaworld 3.1.1, gymnasium 1.4.0, mujoco 3.3.0, stable-baselines3 2.9.0, torch 2.14.1 with CUDA 13).
+All core RL versions in `requirements/rl.txt` are pinned (verified combination: metaworld 3.1.1, gymnasium 1.4.0, mujoco 3.3.0, stable-baselines3 2.9.0, torch with CUDA).
 
-Verify the installation:
+Verify the installation (from `rl/`):
 ```bash
 python -c "import torch; print(torch.cuda.is_available())"   # expected: True
 python -m scripts.check_wrapper                              # expected: "no warnings raised"
 python -m scripts.check_panel_env                            # expected: "check_env ok" for every kind and stage
 ```
 
-Scripts are run from the `rl/` directory as modules (`cd rl && python -m scripts.<name>`); paths below (`models/`, `results/`, `assets/`) are relative to `rl/`. Scripts that render images or video use offscreen EGL rendering (`MUJOCO_GL=egl`).
+Scripts are run from the `rl/` directory as modules (`cd rl && python -m scripts.<name>`) or from the repo root (`MUJOCO_GL=egl python rl/scripts/<name>.py`). Scripts that render images or video use offscreen EGL rendering (`MUJOCO_GL=egl`).
 
 ## Usage
 
@@ -52,7 +53,7 @@ obs, info = env.reset(seed=0, options={"target": "panel_switch_4_joint"})  # tar
   Commands pass through a first-order low-pass filter (applied = 0.5 × previous + 0.5 × new), like the Butterworth smoothing filter MoveIt Servo runs on the real arm (`arm_bringup/launch/arm.launch.py`). Joint targets move at most 0.04 rad per 0.04 s step (the arm's 1 rad/s command speed limit) and stay within 0.06 rad of the measured joint position: enough servo force to turn a switch, and no lag that is later made up with a lunge.
 * **Observation** (34 + action size): normalized joint positions and velocities, TCP position and pointing direction, target handle position now and at the goal, switch progress, switch kind, panel normal, previous action. The layout is in the `src/panel_env.py` docstring.
 * **Start**: `START_QPOS`, TCP 0.15 m in front of the panel centre with the gripper pointing into the panel (to be taught on the real arm as a "pre-panel" pose).
-* **Reward**: potential-based shaping `0.99·φ(s') − φ(s)` with `φ = 10·(1 − tanh(3·d)) + 20·progress` (d: TCP to handle), + 50 on success, − penalties for action size and change, TCP acceleration (jerk), gripper twisting, motor torque relative to its limit, touching the panel body, self-collision and each newly disturbed switch (`RewardWeights`; `--action-rate-weight` and `--torque-weight` in `scripts.train_panel` raise the smoothness penalties). Only getting closer and turning the switch pay, so hovering at the handle earns nothing and no bonus for speed is needed. Earlier versions got this wrong twice: a per-step reach reward taught the agent to hover, and a bonus per step saved taught it to lunge at the handle.
+* **Reward**: potential-based shaping `0.99·φ(s') − φ(s)` with `φ = 10·(1 − tanh(3·d)) + 20·progress` (d: TCP to handle), + 50 on success, − penalties for action size and change, TCP acceleration (jerk), gripper twisting, motor torque relative to its limit, touching the panel body, self-collision and each newly disturbed switch (`RewardWeights`; `--action-rate-weight` and `--torque-weight` in `scripts.train_panel` raise the smoothness penalties).
 * **Info**: `success`, `progress`, `distance`, `panel_contact`, `self_collision`, `disturbed`, `motor_torque` (N·m per joint, PD + gravity, as the real motors report) and `torque_ratio` (fraction of the motor limit).
 * **Episode**: ends on success (switch past 90 % of its travel) or after 250 steps (10 s).
 * **Workspace**: in Cartesian mode the TCP is kept in a box in front of the panel (±0.2 m across, up to 0.3 m from the face), which also suits the real arm as a safety limit.
@@ -61,9 +62,8 @@ Look at the scene in the interactive viewer (needs a display):
 ```bash
 python -m scripts.view_scene                                    # move the arm with Control-panel sliders
 python -m scripts.view_scene --mode scripted --kind all          # scripted controller flips switches
-python -m scripts.view_scene --mode policy --model models/sac_cartesian_toggle_s2/best_model.zip --kind toggle
+python -m scripts.view_scene --mode policy --model models/sac_cartesian_toggle_s2_smooth/best_model.zip --kind toggle
 ```
-Key `3` shows the collision shapes (red) and sites, key `1` hides the visual meshes. Double-click a switch handle, then Ctrl + right drag to turn it by hand.
 
 Train one stage (SAC on GPU), or the whole curriculum for all kinds in parallel until a deadline:
 ```bash
@@ -72,16 +72,37 @@ python -m scripts.train_panel --kind toggle --stage 1 --init models/sac_cartesia
 python -m scripts.run_overnight --until 08:00     # progress: logs/overnight_status.json
 tensorboard --logdir runs                         # rollout/success_rate, eval/success_rate
 ```
-`run_overnight` trains the toggle, rotary and breaker specialists through stages 0 → 1 → 2. It moves on early once eval success reaches 90 %, and uses higher smoothness penalties in stage 2. It also trains a joint-action run on toggle stage 0 for comparison. At the end it evaluates every specialist against the scripted baseline and writes `results/overnight_summary.md`. It also saves videos and `results/showcase_<kind>.mp4`, the smoothest successful episode of the best specialist.
 
-Evaluate a model, or the scripted IK baseline, and save videos to `results/`:
+Evaluate a privileged model, or the scripted IK baseline, and save videos to `results/`:
 ```bash
-python -m scripts.evaluate_panel --policy models/sac_cartesian_toggle_s2/best_model.zip --kind toggle --stage 2 --episodes 100 --video
+python -m scripts.evaluate_panel --policy models/sac_cartesian_toggle_s2_smooth/best_model.zip --kind toggle --stage 2 --episodes 100 --video
 python -m scripts.evaluate_panel --policy scripted --kind all --stage 2 --episodes 240
 ```
-The report also lists the mean action change (smoothness) and the peak motor torque per joint against the motor limits.
 
-**Scripted baseline** (`src/scripted.py`): Jacobian IK that places the jaw beside the handle and pushes it along its arc, in joint-action mode. It reads privileged simulator state, so it is a reference point rather than a solution; it shows that every switch can be flipped by the arm. Its success rates per kind are in `results/overnight_summary.md`. Its torque peaks often hit the wrist limit: most of these are the jaw pressing against the forearm (self-collision) during the approach, which the RL reward penalizes.
+---
+
+### Closed-Loop Perception + RL Integration & Multi-Switch Mission
+
+To operate **without reading privileged panel or switch coordinates from MuJoCo**, we connect the onboard `"wrist"` camera directly to the Stage-2 Cartesian SAC specialists (`models/sac_cartesian_*_s2_*smooth/best_model.zip`):
+
+1. **Active 2-View Wrist Stereo & Plane Fit (`src/perception_bridge.py`):**
+   * Drives the arm between two fixed, panel-agnostic joint survey poses (`OBS_QPOS_HIGH` and `OBS_QPOS_LOW`) using a **minimum-jerk quintic trajectory** ($10\tau^3 - 15\tau^4 + 6\tau^5$, zero endpoint velocity and acceleration).
+   * Runs 6-class `YOLOv8n` (`../perception/models/best_sim.pt`), triangulates 3D switch rays across the `16 cm` vertical baseline, fits a vertical wall plane via 2D $(X, Y)$ RANSAC + SVD, and computes 3D `handle_pos` and `handle_goal` for all 24 switches (`2.02 mm` mean 3D error, `0.50°` normal error).
+2. **Latched Switch Tracking & Smooth Retract (`src/perception_wrapper.py`):**
+   * Because the wrist camera is self-occluded when the jaw enters contact range (`< 8 cm`), `LatchedSwitchTracker` latches the stereo-triangulated 3D target and estimates lever travel progress kinematically along the switch's circular arc to populate the 38-D SAC observation vector.
+   * After actuation, `safe_retract_from_panel` bleeds stored PD servo lead (`ctrl - qpos`) with a cosine ease before pulling straight out along `+panel_normal` with a cosine-bell velocity profile so the jaw never snaps or knocks flipped switches back.
+3. **Autonomous Multi-Switch ERC Checklist Demo (`scripts/run_mission.py`):**
+   * Scans the randomized Stage-2 panel once, automatically **SKIPS** switches already in their requested goal state, sequentially actuates mismatched Rotary and Toggle targets via their corresponding SAC specialists, performs a final 2-view YOLOv8n verification audit (with closed-loop retry capability), and records a `1.0×` real-time (`25 FPS`, `stride=1`) dual-camera HUD presentation video to [`results/videos/erc_multiswitch_mission_demo.mp4`](results/videos/erc_multiswitch_mission_demo.mp4).
+
+```bash
+# From repository root (or cd rl):
+MUJOCO_GL=egl python rl/scripts/check_localization.py --episodes 25
+MUJOCO_GL=egl python rl/scripts/run_closed_loop.py --episodes 20
+MUJOCO_GL=egl python rl/scripts/benchmark_noise_ablation.py --episodes 30
+MUJOCO_GL=egl python rl/scripts/run_mission.py
+```
+
+---
 
 ### Simulation model
 `assets/indomitus/` is generated from the rover repo (MIT licence, commit in `SOURCE.txt`) and committed, so training needs neither ROS nor the rover repo. To regenerate it after the rover models change:
@@ -93,41 +114,48 @@ The script expands xacro to URDF, drops `ros2_control`/`gazebo` blocks and ArUco
 
 * the motor model of the real arm (rover repo `arm_macro.xacro` and `arm_hardware_interface`): PD position control with kp 500/500/500/400/400/350 and kd 5; torque limits 48 N·m (Steadywin, joints 0-2) and 18 N·m (Damiao wrist, 3-5; 9 N·m continuous); gravity compensation routed through the motors, so the reported torque includes the holding torque and the limit caps both; link and motor masses from the driver's gravity model (`kLinkMass`, `kMotorMass`) instead of the URDF placeholders; armature 0.05. The position target is ramped within each 40 ms step, like the driver's slew limiter;
 * self-collision exclusions copied from the MoveIt SRDF (`indomitus_arm.srdf`);
-* box collision shapes for the jaw fingertips and switch handles, measured from the STL vertices. Convex hulls of the curved finger meshes are much larger than the fingers and trapped the levers;
-* the URDF collision geoms of the panel, switches and fingers are deleted and replaced by boxes on the visible surfaces. The URDF panel box starts 23 mm in front of the face: it would half-bury the levers in contacts and, since it is drawn in the viewer, it visually swallows the switch flanges;
-* explicit contact exclusions for panel/switch pairs. The panel base is welded to the world, so MuJoCo's parent-child filter does not apply;
-* a bistable detent torque on the switches: a real switch snaps to the nearer end, while the URDF has friction only. The torques are **estimates** (`DETENT_TORQUE` in `src/panel_env.py`): toggle 0.3 N·m (~15 N at the handle), rotary main switch 1.0 N·m (~40 N), breaker 0.15 N·m (~10 N). Measure the real panel and replace them;
-* breaker levers made usable. `MCB_1P.stl` is only the lever; the breaker bodies are molded into `panel.stl`. With the URDF range [0°, 60°] the lever is folded inside the body for most of its travel. Here it swings ±30° around horizontal ([36°, 96°]) and the pivot is moved 4 mm forward, so the lever sticks out of its slot like a real MCB lever;
-* panel placed 0.55 m in front of the arm (the arm's "front" is −y), 0.1 m above the mount: from there every switch is reachable with the gripper pointing into the panel and ≥ 0.5 rad from the joint limits (at 0.45 m the elbow hits its limit; the values from `arm_gazebo.launch.py`, 0.9 m, are at the edge of the workspace).
+* box collision shapes for the jaw fingertips and switch handles, measured from the STL vertices;
+* explicit contact exclusions for panel/switch pairs;
+* a bistable detent torque on the switches (`DETENT_TORQUE` in `src/panel_env.py`): toggle 0.3 N·m (~15 N at the handle), rotary main switch 1.0 N·m (~40 N), breaker 0.15 N·m (~10 N);
+* breaker levers made usable (`[36°, 96°]` range, pivot moved 4 mm forward);
+* panel placed 0.55 m in front of the arm (`−y`), 0.1 m above the mount.
 
 Known limitations of the source models (worth fixing in the rover repo):
 * switch positions on the board are placeholders (`panel_macro.xacro` says so);
-* the 17 `panel_breaker_*` levers are hidden in their slots with the URDF joint range (fixed here, see above);
+* the 17 `panel_breaker_*` levers are 18 mm apart while the closed gripper jaw is 21 mm wide;
 * the "toggle" switches rotate in the panel plane (joint axis = panel normal), like the rotary ones;
-* the two `panel_socket_*` cylinders from the xacro are placeholders next to the socket that is already molded into `panel.stl`;
-* arm link masses and inertias in the URDF are placeholders. The driver's values used here are better, but the link COMs are midpoint estimates; static holding torques measured on the real arm in a few poses would calibrate them.
+* the two `panel_socket_*` cylinders from the xacro are placeholders;
+* arm link COMs are midpoint estimates; static holding torques measured on the real arm would calibrate them.
+
+---
 
 ### Results
-Specialist SAC policies with Cartesian actions, evaluated on stage 2 (randomized panel pose and arm start, 60 episodes each). The scripted baseline runs in the same, smoothed environment. Full numbers, learning curves and torque peaks: `results/overnight_summary.md`.
 
-| Switch kind | RL success | Scripted IK | RL time to flip | RL TCP speed (95th pct.) |
-|---|---|---|---|---|
-| toggle (5) | **1.00** | 0.53 | ~1.5 s | 0.22 m/s |
-| rotary (2) | **1.00** | 0.20 | ~1.6 s | 0.23 m/s |
-| breaker (17) | **0.48** | 0.42 | ~2.4 s (successful episodes) | 0.16 m/s |
+#### 1. Privileged Stage-2 Specialist SAC Policies vs. Scripted IK (60 episodes each, `results/overnight_summary.md`)
 
-* Motor torques stay well inside the limits (median peak ≤ 18 N·m on the 48 N·m joints and ≤ 7 N·m on the 18 N·m wrist).
-* Before the smoothing changes above, the toggle policy flipped in 0.9 s by lunging at the handle (a third of its commands at full scale). Now it takes about 1.5 s along a smooth path. `results/showcase_rotary.mp4` shows the smoothest successful episode from two cameras.
-* Cartesian vs joint actions (toggle, stage 0): 90 % eval success after 40k steps with Cartesian actions and 560k with joint actions.
-* What made training work: scripted demonstrations in the SAC replay buffer before training (no success in 170k steps without them, solved in 40-80k with them), the workspace box, and potential-based shaping. Breakers learned best when started from the toggle policy.
-* Breakers remain the weak point. Their levers are 18 mm apart while the closed jaw is 21 mm wide, so the jaw often touches the breaker bodies (43 % of episodes) or a neighbour (20 %). A narrower pusher tool would likely help more than further training.
+| Switch kind | Oracle SAC success | Closed-Loop Vision + SAC | Scripted IK (Privileged) | RL time to flip | RL TCP speed (95th pct.) |
+|---|---|---|---|---|---|
+| **toggle (5)** | **1.00** | **0.95** (0.00 disturb) | 0.53 | ~1.5 s | 0.22 m/s |
+| **rotary (2)** | **1.00** | **1.00** (0.00 disturb) | 0.20 | ~1.6 s | 0.23 m/s |
+| **breaker (17)** | **0.48** | **0.25** (with YOLO retry) | 0.42 | ~2.4 s | 0.16 m/s |
+
+* **Motor torques** stay well inside limits (median peak ≤ 18 N·m on 48 N·m base joints and ≤ 7 N·m on 18 N·m wrist joints).
+* **3D Localization Sensitivity (`results/localization_noise_ablation.json`, `results/localization_noise_vs_rl_success.png`):** Stage-2 SAC maintains **96.7% (rotary)** and **93.3% (toggle)** success at `2.0 mm` 3D error (matching our `2.02 mm` 2-view wrist stereo), dropping to `13.3%` at `15 mm` on rotary and `10.0%` at `25 mm` on toggle — explaining why monocular box-size depth (`15.5–56.1 mm` error) is insufficient without active stereo triangulation.
+* **Multi-Switch ERC Mission Demo (`results/mission_summary.json`, `results/videos/erc_multiswitch_mission_demo.mp4`):** Completes `4/4` checklist goals (`Rotary #1 -> ON`, `Rotary #2 -> OFF [SKIP]`, `Toggle #2 -> ON`, `Toggle #4 -> OFF`) on a shifted/rotated Stage-2 panel with **`24/24` switches localized**, **`0` disturbed neighbor switches**, and **`13.04 mm/frame` max fingertip motion** at `25 FPS` (`1.0×` real-time).
+
+![Closed-Loop Vision + RL Results and 3D Error Sensitivity](results/localization_noise_vs_rl_success.png)
 
 ## AI Usage
-(Describe the AI tools used for code generation, refactoring, literature search, text writing, or data generation, and how you verified the results).
+AI coding assistants (Google Gemini / Antigravity and Claude Code) were used during development to assist with:
+1. Refactoring boilerplate data-generation, evaluation, and Matplotlib visualization scripts (`generate_sim_dataset.py`, `build_sim_presentation_assets.py`, `run_mission.py`).
+2. Prototyping the 2-view wrist-stereo ray triangulation, RANSAC vertical-wall plane fitting, and minimum-jerk quintic trajectory smoothing utilities (`perception_bridge.py`, `perception_wrapper.py`).
+3. Polishing Markdown documentation and formatting benchmark tables.
+
+**Verification Methodology:** Every AI-assisted component was rigorously validated against ground-truth physics and held-out data: Gymnasium API compliance and torque limits were checked via `check_panel_env.py`; synthetic bounding boxes were verified directly against MuJoCo `mjOBJ_GEOM` pixel segmentation masks; 3D stereo coordinates were audited against true MuJoCo handle positions across 600 switches (`2.02 mm` mean error); and closed-loop switch actuation was verified against both held-out YOLOv8n visual audits and ground-truth MuJoCo joint angles (`qpos`) across 60 randomized Stage-2 episodes and frame-by-frame trajectory continuity checks.
 
 ## Contribution Statement
-* **Marko Pasternak:** dataset collection and annotation, development of the control element recognition system.
-* **Marta Kosiv:** modeling, evaluation, documentation.
-* **Solomiia Hadiichuk:** modeling, evaluation, documentation.
+* **Marko Pasternak:** dataset collection and annotation, 2-class & 6-class YOLOv8n perception pipeline, 3D stereo perception-to-RL bridge, closed-loop mission demo and perception benchmarks.
+* **Marta Kosiv:** MuJoCo Indomitus + ERC panel physics modeling, Cartesian/joint Gymnasium environment, SAC curriculum training and evaluation, documentation.
+* **Solomiia Hadiichuk:** reward shaping and state/action space design, PPO/SAC robustness experiments, evaluation auditing and documentation.
 
 All participants agree with this distribution of responsibilities.

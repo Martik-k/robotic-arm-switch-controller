@@ -1,0 +1,29 @@
+# ==============================================================================
+# Ultralytics YOLO Dataset Configuration: MuJoCo Simulated ERC Maintenance Panel
+# European Rover Challenge (ERC) - Maintenance Task (Autonomous Robotic Arm)
+# ==============================================================================
+# Auto-generated from MuJoCo wrist camera (`camera="wrist"`, fovy=70 deg) via
+# `python -m scripts.generate_sim_dataset` (run from `rl/`).
+
+path: data_sim
+
+train: images/train
+val: images/val
+test:
+
+nc: 6
+
+# Zero-indexed class definitions (consistent with real-world 0/1 rotary classes):
+#   0: main_off    -> Rotary isolator lever pointing vertically down (q = lo = -90 deg)
+#   1: main_on     -> Rotary isolator lever pointing horizontally right (q = hi = 0 deg)
+#   2: toggle_off  -> Grey toggle switch lever pointing vertically down (q = lo = -90 deg)
+#   3: toggle_on   -> Grey toggle switch lever pointing horizontally right (q = hi = 0 deg)
+#   4: breaker_off -> White MCB breaker lever flipped down (q = hi = +96 deg)
+#   5: breaker_on  -> White MCB breaker lever flipped up   (q = lo = +36 deg)
+names:
+  0: main_off
+  1: main_on
+  2: toggle_off
+  3: toggle_on
+  4: breaker_off
+  5: breaker_on

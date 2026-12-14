@@ -1,297 +1,151 @@
-# Autonomous Robotic Arm Switch Controller
+# Perception Module — Industrial Switch Detection & 3D Localization
 
-An autonomous perception and control system for a 6-DOF robotic arm competing in the **Maintenance Task** at the **European Rover Challenge (ERC)**. The system enables the robotic arm to visually identify industrial panel components, determine their operational states, and autonomously manipulate them to target configurations.
+Computer Vision and 3D spatial localization subsystem for the **6-DOF Indomitus Robotic Arm** competing in the **European Rover Challenge (ERC 2026) Maintenance Task**. This module detects industrial switches from onboard wrist-camera RGB frames, classifies their physical `ON` / `OFF` states in real time, and estimates their 3D coordinates for closed-loop reinforcement learning manipulation.
 
 ---
 
 ## Table of Contents
-1. [System Overview & Architecture](#system-overview--architecture)
-2. [Environment Setup](#environment-setup)
-3. [Dataset Architecture & Labeling Strategy](#dataset-architecture--labeling-strategy)
-4. [Model Selection & Training Methodology](#model-selection--training-methodology)
-5. [Evaluation Results & Performance Benchmarks](#evaluation-results--performance-benchmarks)
-6. [Core Scripts & Pipeline Documentation](#core-scripts--pipeline-documentation)
-7. [Downstream Robotics & Telemetry Interface](#downstream-robotics--telemetry-interface)
-8. [Future Engineering Roadmap](#future-engineering-roadmap)
-9. [Team Contribution Statement](#team-contribution-statement)
+1. [Module Overview](#1-module-overview)
+2. [Real-World Panel Dataset & 2-Class Checkpoint (`best.pt`)](#2-real-world-panel-dataset--2-class-checkpoint-bestpt)
+3. [Simulation 6-Class Dataset & Checkpoint (`best_sim.pt`)](#3-simulation-6-class-dataset--checkpoint-best_simpt)
+4. [3D Spatial Localization: Monocular Pinhole vs. Active 2-View Wrist Stereo](#4-3d-spatial-localization-monocular-pinhole-vs-active-2-view-wrist-stereo)
+5. [Visual Results Gallery (`perception/results/`)](#5-visual-results-gallery-perceptionresults)
+6. [Benchmarks Directory Structure](#6-benchmarks-directory-structure)
+7. [CLI Usage & Reproducibility](#7-cli-usage--reproducibility)
 
 ---
 
-## 1. System Overview & Architecture
+## 1. Module Overview
 
-The system is partitioned into two core components:
-- **Perception Module (Computer Vision):** Real-time object detection and orientation classification using a fine-tuned Ultralytics YOLOv8 model. It identifies large red rotary isolator switches with yellow square bases on the control panel and classifies their physical state:
-  - **`main_off` (Class 0):** Lever oriented **vertically** (pointing downwards / ~6 o'clock position / disconnected "0" state).
-  - **`main_on` (Class 1):** Lever turned **horizontally** (pointing rightwards / ~3 o'clock position / energized "1" state).
-- **Action Module (Manipulation Control):** Reinforcement Learning (RL) policy (PPO/SAC) in MuJoCo / ROS 2 environments that continuously translates visual switch centroid coordinates $(c_x, c_y)$ into 6-DOF joint trajectory commands for end-effector alignment and rotational switching.
+We provide two production **Ultralytics YOLOv8 Nano (`yolov8n`, 3.1M parameters, 8.6 GFLOPs)** checkpoints tailored to both physical testing and full-panel closed-loop simulation:
+
+| Checkpoint | Domain | Classes (`nc`) | Validation Split | mAP @ 0.50 | mAP @ 0.50:0.95 | RTX 4050 Latency |
+| :--- | :--- | :---: | :--- | :---: | :---: | :---: |
+| [`models/best.pt`](models/best.pt) | Physical rover camera videos | **2** (`main_off`, `main_on`) | 58 frames (66 instances) | **80.6%** | **43.0%** | **< 5.0 ms (> 200 FPS)** |
+| [`models/best_sim.pt`](models/best_sim.pt) | MuJoCo wrist camera on 24-switch ERC panel | **6** (Rotary, Toggle, Breaker × ON/OFF) | 250 frames (4,907 instances) | **99.5%** | **92.3%** | **3.91 ms (255.8 FPS)** |
+
+### Orientation-Preserving Augmentations
+Because switch state is encoded directly by lever angle (vertical downward `~6 o'clock` vs. horizontal rightward `~3 o'clock` or upward vs. downward breaker toggle), **`fliplr=0.0` and `flipud=0.0` are strictly enforced** in `src/train.py`. Mirroring an image inverts valid lever orientations into physically impossible states. Mild camera roll (`degrees=12.0`), perspective warp, scale jitter, and HSV lighting perturbations are enabled.
+
+---
+
+## 2. Real-World Panel Dataset & 2-Class Checkpoint (`best.pt`)
+
+### Strict Split-by-Video Validation
+To prevent temporal data leakage across adjacent frames, physical recordings are partitioned strictly by video session:
+- **Training (`data/images/train/`):** 77 frames from `video1.mp4` & `video2.mp4` (`116` switch annotations).
+- **Validation (`data/images/val/`):** 58 frames from `video3.mp4` & `video6.mp4` (`66` switch annotations).
+
+| Metric | Baseline (Video 3) | Expanded Validation (Videos 3 + 6) |
+| :--- | :---: | :---: |
+| **Overall Precision / Recall** | 58.6% / 63.3% | **79.7% / 84.8%** |
+| **Overall mAP @ 0.50 / mAP @ 0.50:0.95** | 48.0% / 23.1% | **80.6% / 43.0%** |
+| **`main_off` Precision / Recall / mAP@0.50** | 85.7% / 60.0% / 58.1% | **89.7% / 83.9% / 83.2%** |
+| **`main_on` Precision / Recall / mAP@0.50** | 31.6% / 66.7% / 38.0% | **69.8% / 85.7% / 78.0%** |
+
+Real-world validation artifacts live in [`benchmarks/`](benchmarks/): [`BoxPR_curve.png`](benchmarks/BoxPR_curve.png), [`BoxF1_curve.png`](benchmarks/BoxF1_curve.png), [`confusion_matrix.png`](benchmarks/confusion_matrix.png), [`training_results.png`](benchmarks/training_results.png), and [`evaluation_summary.json`](benchmarks/evaluation_summary.json).
+
+---
+
+## 3. Simulation 6-Class Dataset & Checkpoint (`best_sim.pt`)
+
+To connect perception directly to the 24-switch MuJoCo ERC panel (`2` rotary isolators, `5` toggles, `17` miniature circuit breakers), [`rl/scripts/generate_sim_dataset.py`](../rl/scripts/generate_sim_dataset.py) renders synthetic wrist-camera datasets (`640×480`, `fovy=70°`) across randomized Stage-2 panel offsets, randomized switch combinations, iluminación perturbations, and step-limited upright wrist IK poses:
+- **Exact Pixel Ground Truth & Occlusion Filtering:** Uses MuJoCo's `enable_segmentation_rendering()` pass (`mjOBJ_GEOM`) comparing visible switch pixels against an arm-hidden pass (`group=2`), automatically discarding switches `>50%` occluded by the gripper fingers so the detector never learns corrupted boxes.
+- **Dataset Scale:** `1,200` training frames + `250` validation frames (`28,746` total annotated switch instances; `19` negative background frames).
+
+### 6-Class Simulation Validation Metrics ([`benchmarks/simulation/evaluation_summary.json`](benchmarks/simulation/evaluation_summary.json))
+
+| Class ID | Class Name | Mechanism & Physical Lever Orientation | Precision | Recall | mAP @ 0.50 | mAP @ 0.50:0.95 |
+| :---: | :--- | :--- | :---: | :---: | :---: | :---: |
+| **0** | `main_off` | Red rotary isolator pointing **DOWN** (`-90°`) | 99.06% | 99.12% | **98.98%** | **97.14%** |
+| **1** | `main_on` | Red rotary isolator pointing **RIGHT** (`0°`) | 99.20% | 100.00% | **100.00%** | **97.02%** |
+| **2** | `toggle_off` | Gray toggle switch pointing **DOWN** (`-90°`) | 99.56% | 100.00% | **99.99%** | **93.03%** |
+| **3** | `toggle_on` | Gray toggle switch pointing **RIGHT** (`0°`) | 99.36% | 99.62% | **98.99%** | **93.13%** |
+| **4** | `breaker_off` | Narrow MCB breaker flipped **DOWN** (`+96°`) | 99.95% | 99.59% | **99.01%** | **88.36%** |
+| **5** | `breaker_on` | Narrow MCB breaker flipped **UP** (`+36°`) | 99.70% | 99.66% | **99.98%** | **84.87%** |
+| **All** | **Overall (4,907 val instances)** | **All 24 panel switches** | **99.47%** | **99.66%** | **99.49%** | **92.26%** |
+
+![Simulation 6-Class Per-Class Detection Metrics](benchmarks/simulation/per_class_detection_metrics.png)
+
+---
+
+## 4. 3D Spatial Localization: Monocular Pinhole vs. Active 2-View Wrist Stereo
+
+1. **Single-View Pinhole Back-Projection (`src/spatial.py`, `SwitchLocalizer`):** Estimates camera-frame depth $Z$ from known physical switch housing dimensions (`configs/switch_specs.yaml` and `configs/switch_specs_sim.yaml`) via $Z = f \cdot S_{\text{real}} / s_{\text{px}}$. Useful for single-camera HUD distance telemetry, but oblique viewing angles and protruding levers limit mean 3D accuracy to `56.08 mm` (`15.45 mm` on rotary, `43.18 mm` on toggle).
+2. **Active 2-View Vertical Wrist Stereo + Wall-Plane RANSAC (`rl/src/perception_bridge.py`):** Moves the wrist camera between two taught arm-base survey poses (`OBS_QPOS_HIGH` and `OBS_QPOS_LOW`, `16 cm` vertical baseline — avoiding horizontal cross-matching on `18 mm`-spaced breakers), triangulates 3D rays, fits a vertical wall plane via 2D $(X, Y)$ RANSAC + SVD, and offsets exact STL handle pivot-to-tip vectors.
+   - Across **25 randomized Stage-2 panels (`600` switches)**, 3D handle error drops **`27.8×` (`56.08 mm -> 2.02 mm`)**, recall reaches **`99.8%`**, state classification accuracy reaches **`100.0%`**, and panel normal error drops to **`0.50°`**.
+   - Our **3D Localization Error vs. RL Manipulation Success Ablation** confirms that Stage-2 SAC policies maintain **`93–97%` success at `2 mm` stereo error**, whereas performance collapses to `0–13%` at monocular depth error levels (`15–56 mm`).
+
+![Active 2-View Stereo vs. Monocular 3D Localization](benchmarks/simulation/stereo_vs_monocular_3d_localization.png)
+
+![Closed-Loop Vision + RL & 3D Error Sensitivity Ablation](benchmarks/simulation/localization_noise_vs_rl_success.png)
+
+---
+
+## 5. Visual Results Gallery (`perception/results/`)
+
+Committed visual outputs from our simulation perception and closed-loop actuation pipeline are stored in [`results/`](results/):
+
+- [`01_full_panel_6class_detections.png`](results/01_full_panel_6class_detections.png) — Full ERC panel wrist-camera detection across all 6 switch classes.
+- [`02_multi_angle_wrist_detections_grid.png`](results/02_multi_angle_wrist_detections_grid.png) — 2×2 gallery across oblique, close-range, and shifted Stage-2 viewpoints.
+- [`03_ground_truth_vs_yolov8n_comparison.png`](results/03_ground_truth_vs_yolov8n_comparison.png) — Raw RGB vs. MuJoCo segmentation ground truth vs. YOLOv8n predictions.
+- [`04_arm_approach_and_switch_flip_sequence.png`](results/04_arm_approach_and_switch_flip_sequence.png) — 4-stage wrist sequence during arm approach, partial occlusion, and switch flip verification.
+- [`05_3d_stereo_handles_and_push_vectors.png`](results/05_3d_stereo_handles_and_push_vectors.png) — 3D stereo triangulated switch handles and push vectors on the panel.
+- [`06_stereo_vs_monocular_3d_panel_card.png`](results/06_stereo_vs_monocular_3d_panel_card.png) — Side-by-side 2-view stereo vs. single-view 3D localization diagnostic card.
+- [`07_closed_loop_rotary_switch_flip.png`](results/07_closed_loop_rotary_switch_flip.png) & [`08_closed_loop_toggle_switch_flip.png`](results/08_closed_loop_toggle_switch_flip.png) — Dual-camera closed-loop Vision+SAC actuation storyboards.
+
+![3D Stereo Switch Handles and Actuation Vectors](results/05_3d_stereo_handles_and_push_vectors.png)
+
+---
+
+## 6. Benchmarks Directory Structure
 
 ```
-+-----------------------------------------------------------------------------------+
-|                               PERCEPTION PIPELINE                                 |
-|                                                                                   |
-|  [ Camera Feed / MP4 ] ──► [ YOLOv8 Nano ] ──► [ Centroid & State Telemetry JSON ]|
-|                             (models/best.pt)    - class: main_on / main_off       |
-|                                                 - center: (cx, cy)                |
-|                                                 - confidence: 0.85                |
-+---------------------------------------------------------┬-------------------------+
-                                                          │
-                                                          ▼
-+-----------------------------------------------------------------------------------+
-|                                 ACTION PIPELINE                                   |
-|                                                                                   |
-|  [ ROS 2 / MuJoCo Controller ] ──► [ Visual Servoing ] ──► [ 6-DOF Arm Actuation ]|
-+-----------------------------------------------------------------------------------+
-```
-
----
-
-## 2. Environment Setup
-
-### Prerequisites
-- Python 3.10+ (tested on Python 3.10 - 3.14 on Windows and Linux/WSL)
-- CUDA-compatible GPU (e.g., NVIDIA RTX 4050 6GB mobile GPU or desktop equivalent) recommended for real-time inference and training. CPU execution is fully supported as fallback.
-
-### Installation
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/Martik-k/robotic-arm-switch-controller.git
-   cd robotic-arm-switch-controller
-   ```
-
-2. **Create and activate a Python virtual environment:**
-   ```powershell
-   # Windows PowerShell
-   python -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-
-   # Linux / macOS / WSL
-   python3 -m venv .venv
-   source .venv/bin/activate
-   ```
-
-3. **Install dependencies:**
-   ```bash
-   pip install --upgrade pip
-   pip install -r requirements.txt
-   ```
-
-4. **(Optional) Install PyTorch with CUDA support:**
-   To leverage GPU acceleration on NVIDIA RTX GPUs:
-   ```bash
-   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
-   ```
-
----
-
-## 3. Dataset Architecture & Labeling Strategy
-
-### Target Classes
-| Class ID | Class Name | Physical Appearance | Operational Meaning |
-| :---: | :---: | :--- | :--- |
-| **0** | `main_off` | Red lever pointing **vertically downwards** (~6 o'clock) | Disconnected / Safe circuit |
-| **1** | `main_on`  | Red lever pointing **horizontally rightwards** (~3 o'clock) | Connected / Energized circuit |
-
-### Data Splits (Strict Split-by-Video)
-To avoid **data leakage** and test true cross-domain generalizability, video frames are partitioned strictly by recording session rather than randomly shuffling adjacent video frames:
-
-```
-data/
-├── images/
-│   ├── train/                  # 77 frames from video1.mp4 and video2.mp4
-│   └── val/                    # 58 frames from video3.mp4 and video6.mp4
-└── labels/
-    ├── train/                  # 116 switch bounding box annotations
-    └── val/                    # 66 switch bounding box annotations
-```
-
-- **Training Split (Videos 1 & 2):** 77 frames containing 116 labeled switches (86 `main_on`, 30 `main_off`).
-- **Expanded Validation Split (Videos 3 & 6):** 58 frames containing 66 labeled switches (36 `main_off`, 30 `main_on`).
-  - *Video 3:* 18 frames capturing close-up pan-tilt views of the panel.
-  - *Video 6:* 40 frames capturing an operational rover arm approach with dual switches (`main_off` and `main_on`) side-by-side.
-- **Unannotated Video Archive:** 19 additional operational video recordings stored in `videos/` (e.g., `WIN_20261019_*.mp4`, `WIN_20261020_*.mp4`) reserved for future scale-up.
-
----
-
-## 4. Model Selection & Training Methodology
-
-### Why YOLOv8 Nano (`yolov8n.pt`)?
-1. **Lightweight Edge Robotics Footprint:** With only **3.1M parameters** and **8.6 GFLOPs**, it operates reliably on power-constrained mobile rover computers (NVIDIA Jetson / laptop companion computers).
-2. **Ultra-Low Latency:** Inference completes in **< 5 ms on GPU** and **~38–50 ms on CPU**, comfortably exceeding the ERC real-time robotics requirement of $\ge 15$ FPS.
-3. **Anchor-Free Detection Head:** Exceptional accuracy at locating switch centroids $(c_x, c_y)$ across distance scales.
-
-### Domain-Specific Augmentation Constraints
-Unlike general object detection, panel switch orientation encodes physical state:
-- **`fliplr=0.0` (Horizontal Flip Strictly Disabled):** Mirroring a horizontal `main_on` lever pointing right would create a leftward lever—an invalid/corrupted state under ERC rules.
-- **`flipud=0.0` (Vertical Flip Strictly Disabled):** Mirroring a vertical `main_off` lever pointing downwards would point upwards.
-- **Permitted Augmentations:** Mild roll rotations (`degrees=12.0`), photometric jitter (`hsv_h=0.015`, `hsv_s=0.5`, `hsv_v=0.4`), perspective warping (`perspective=0.0005`), and scale jitter (`scale=0.15`) simulate natural rover approach angles and indoor/outdoor panel reflections.
-
-### Training Execution
-- Resolution: $640 \times 640$
-- Optimizer: AdamW / Auto with cosine LR decay
-- Max Epochs: 80 with Early Stopping (`patience=15`)
-- Convergence: Validation classification loss dropped sharply from **17.19** to **1.65** by epoch 27; early stopping cleanly halted training at **Epoch 43** when validation mAP peaked, preventing overfitting on the small dataset.
-
----
-
-## 5. Evaluation Results & Performance Benchmarks
-
-### Quantitative Performance Metrics
-
-Evaluated on the expanded validation set (58 frames, 66 ground truth switch instances across Videos 3 & 6):
-
-| Evaluation Metric | Baseline (Video 3 Alone) | Expanded Validation (Video 3 + Video 6) | Status |
-| :--- | :---: | :---: | :---: |
-| **Overall Precision (P)** | 58.6% | **79.7%** | **+21.1% Gain** |
-| **Overall Recall (R)** | 63.3% | **84.8%** | **+21.5% Gain** |
-| **Overall mAP @ 0.50** | 48.0% | **80.6%** | **+32.6% Gain** |
-| **Overall mAP @ 0.50:0.95** | 23.1% | **43.0%** | **+19.9% Gain** |
-| **`main_off` Precision** | 85.7% | **89.7%** | **High Reliability** |
-| **`main_off` Recall** | 60.0% | **83.9%** | **Target Met** |
-| **`main_off` mAP @ 0.50** | 58.1% | **83.2%** | **Target Met** |
-| **`main_on` Precision** | 31.6% | **69.8%** | **+38.2% Gain** |
-| **`main_on` Recall** | 66.7% | **85.7%** | **Target Met** |
-| **`main_on` mAP @ 0.50** | 38.0% | **78.0%** | **Target Met** |
-| **Inference Latency (CPU)** | 37.7 ms (~26 FPS) | **~49 ms (~20 FPS)** | **Real-Time ($\ge 15$ FPS)** |
-| **Inference Latency (RTX 4050)**| ~3–5 ms | **< 5 ms (>200 FPS)** | **Ultra Real-Time** |
-
-### Diagnostic Curves & Validation Artifacts
-Key diagnostic plots and benchmark records are tracked in the [`benchmarks/`](file:///c:/Users/Marko/personal/UCU/third_year/ai/project/robotic-arm-switch-controller/benchmarks) directory:
-
-- **Precision-Recall Curve ([benchmarks/BoxPR_curve.png](file:///c:/Users/Marko/personal/UCU/third_year/ai/project/robotic-arm-switch-controller/benchmarks/BoxPR_curve.png)):** Demonstrates **80.6% mAP@0.5** across all classes, holding $>85\%$ precision up to $75\%$ recall.
-- **Confusion Matrix ([benchmarks/confusion_matrix.png](file:///c:/Users/Marko/personal/UCU/third_year/ai/project/robotic-arm-switch-controller/benchmarks/confusion_matrix.png)):** 
-  - 26 correct detections for `main_off`, 32 correct detections for `main_on`.
-  - **Zero instances** of `main_on` misclassified as `main_off`, maintaining functional circuit safety.
-- **F1-Confidence Curve ([benchmarks/BoxF1_curve.png](file:///c:/Users/Marko/personal/UCU/third_year/ai/project/robotic-arm-switch-controller/benchmarks/BoxF1_curve.png)):** Reaches peak $F_1 = 0.82$, confirming optimal performance around confidence threshold $\text{conf} \approx 0.40 - 0.50$.
-- **Training Progression Curves ([benchmarks/training_results.png](file:///c:/Users/Marko/personal/UCU/third_year/ai/project/robotic-arm-switch-controller/benchmarks/training_results.png)):** 10-panel loss and metric progression across all 43 training epochs.
-- **Ground Truth vs. Predictions ([benchmarks/val_batch1_labels.jpg](file:///c:/Users/Marko/personal/UCU/third_year/ai/project/robotic-arm-switch-controller/benchmarks/val_batch1_labels.jpg) & [benchmarks/val_batch1_pred.jpg](file:///c:/Users/Marko/personal/UCU/third_year/ai/project/robotic-arm-switch-controller/benchmarks/val_batch1_pred.jpg)):** Visual confirmation of dual-switch detection on the panel during arm approach.
-- **Structured Audit Metrics ([benchmarks/evaluation_summary.json](file:///c:/Users/Marko/personal/UCU/third_year/ai/project/robotic-arm-switch-controller/benchmarks/evaluation_summary.json)):** Raw JSON report containing exact precision, recall, mAP, and latency numbers.
-
-
----
-
-## 6. Core Scripts & Pipeline Documentation
-
-### Configuration: `configs/switches.yaml`
-Defines root directory `data`, train/val split paths, class counts (`nc: 2`), and zero-indexed labels:
-```yaml
-path: data
-train: images/train
-val: images/val
-nc: 2
-names:
-  0: main_off
-  1: main_on
+perception/benchmarks/
+├── BoxPR_curve.png                             # Real-world 2-class PR curve (80.6% mAP@0.50)
+├── BoxF1_curve.png                             # Real-world 2-class F1 curve
+├── confusion_matrix.png                        # Real-world confusion matrix
+├── confusion_matrix_normalized.png             # Real-world normalized confusion matrix
+├── training_results.png                        # Real-world 43-epoch training curves
+├── val_batch1_labels.jpg / val_batch1_pred.jpg # Real-world validation batch comparison
+├── evaluation_summary.json                     # Real-world JSON audit
+└── simulation/                                 # Dedicated Simulation Perception Benchmarks
+    ├── per_class_detection_metrics.png         # 6-class P/R/mAP50/mAP50-95 + Real vs. Sim chart
+    ├── stereo_vs_monocular_3d_localization.png # 2-view stereo vs. monocular 3D error chart
+    ├── localization_noise_vs_rl_success.png    # Closed-loop RL & 3D localization error ablation
+    ├── BoxPR_curve.png / BoxF1_curve.png       # 6-class Ultralytics PR & F1 curves
+    ├── BoxP_curve.png / BoxR_curve.png         # 6-class Precision & Recall confidence curves
+    ├── confusion_matrix.png                    # 6-class confusion matrix (4,907 instances)
+    ├── confusion_matrix_normalized.png         # 6-class normalized confusion matrix
+    ├── training_results.png                    # 60-epoch training loss & mAP progression
+    ├── training_metrics.csv                    # Epoch-by-epoch training log
+    ├── val_batch0_labels.jpg / val_batch0_pred.jpg
+    ├── evaluation_summary.json                 # 6-class mAP & RTX 4050 latency audit JSON
+    ├── localization_3d_summary.json            # 600-switch Stage-2 3D localization JSON
+    ├── closed_loop_summary.json                # 60-episode closed-loop Vision+SAC JSON
+    └── localization_noise_ablation.json        # 3D error sweep vs. Stage-2 SAC success JSON
 ```
 
 ---
 
-### Training Script: `src/train.py`
-Fine-tunes the base YOLO model with domain-specific augmentation constraints and automatically deploys the best checkpoint to `models/best.pt`.
+## 7. CLI Usage & Reproducibility
+
+All commands below run from the repository root:
+
 ```bash
-python src/train.py --epochs 80 --batch 16 --patience 15 --model yolov8n.pt
+# Evaluate real-world 2-class checkpoint:
+python perception/src/evaluate.py --weights perception/models/best.pt --data perception/configs/switches.yaml --save-json
+
+# Evaluate simulation 6-class checkpoint:
+python perception/src/evaluate.py --weights perception/models/best_sim.pt --data perception/configs/switches_sim.yaml --save-json
+
+# Train 6-class simulation YOLOv8n from synthetic MuJoCo dataset:
+MUJOCO_GL=egl python rl/scripts/generate_sim_dataset.py --train-frames 1200 --val-frames 250
+python perception/src/train.py --data perception/configs/switches_sim.yaml --epochs 60 --batch 16 --output-name best_sim.pt
+
+# Run inference with 3D monocular distance overlay:
+python perception/src/inference.py --source videos/video6.mp4 --weights perception/models/best.pt --specs-config perception/configs/switch_specs.yaml
+
+# Regenerate all simulation benchmark graphs and perception/results/ visuals:
+python perception/scripts/build_sim_presentation_assets.py
 ```
-- **CLI Options:** `--epochs`, `--batch`, `--patience`, `--imgsz`, `--model`, `--device`.
-- **Output:** Saves experiment to `runs/detect/switches_baseline/` and exports production checkpoint to `models/best.pt` along with `models/model_metadata.json`.
-
----
-
-### Evaluation Script: `src/evaluate.py`
-Standalone benchmarking tool that evaluates a checkpoint against validation data and prints a formatted metric report to stdout.
-```bash
-python src/evaluate.py --weights models/best.pt --data configs/switches.yaml --conf 0.25 --save-json
-```
-- **CLI Options:** `--weights`, `--data`, `--split`, `--imgsz`, `--conf`, `--iou`, `--save-json`.
-- **Output:** Prints ASCII metric tables, generates PR/F1/Confusion matrix plots, and writes `evaluation_summary.json`.
-
----
-
-### Runtime Inference & Telemetry Engine: `src/inference.py`
-Multimodal detector supporting static images, image directories, MP4 videos, and live webcam streams (e.g. USB Arducam on rover end-effector).
-```bash
-# Process a video file and save annotated MP4:
-python src/inference.py --source videos/video6.mp4 --weights models/best.pt --conf 0.50
-
-# Live camera stream with visual preview:
-python src/inference.py --source 0 --show --conf 0.50
-
-# Single image with JSON telemetry extraction:
-python src/inference.py --source data/images/val/v6_frame_000060.PNG --save-json
-```
-- **CLI Options:** `--source` (path or camera index), `--weights`, `--conf`, `--iou`, `--save-dir`, `--show`, `--save-json`.
-- **Output:** Annotated video/image with bounding boxes, center crosshairs, FPS counter, and structured JSON telemetry.
-
----
-
-### Data Preparation & Utility Scripts
-- **`scripts/prepare_dataset.py`:** Reads raw images from `images/` and CVAT labels from `labels/`, maps class IDs to zero-indexed standards (`0: main_off`, `1: main_on`), and builds the flattened `data/` structure.
-- **`scripts/extract_frames.py`:** Extracts frames from `.mp4` video files at a configurable frame step (e.g., every 10th frame) with standardized naming.
-- **`scripts/visualize_labels.py`:** Renders ground truth bounding boxes onto raw frames for manual annotation verification.
-- **`scripts/add_prefix.py`:** Helper script for batch renaming label files with video-specific prefixes (`v1_`, `v2_`, `v3_`, `v6_`).
-
----
-
-## 7. Downstream Robotics & Telemetry Interface
-
-The `SwitchDetector` class in `src/inference.py` exposes a clean Python API for integration into ROS 2 perception nodes or Gymnasium RL wrappers:
-
-```python
-from src.inference import SwitchDetector
-import cv2
-
-# Initialize detector
-detector = SwitchDetector("models/best.pt", conf_threshold=0.50)
-
-# Process frame
-frame = cv2.imread("panel_frame.png")
-annotated_frame, telemetry = detector.detect_frame(frame)
-
-print(telemetry)
-```
-
-### Telemetry Payload Schema:
-```json
-[
-  {
-    "class_name": "main_off",
-    "class_id": 0,
-    "confidence": 0.8966,
-    "bbox_xyxy": [350.2, 280.4, 435.8, 410.1],
-    "bbox_center": [393.0, 345.25],
-    "normalized_bbox": [0.4094, 0.5754, 0.0892, 0.2162]
-  },
-  {
-    "class_name": "main_on",
-    "class_id": 1,
-    "confidence": 0.8245,
-    "bbox_xyxy": [480.1, 282.0, 565.4, 408.9],
-    "bbox_center": [522.75, 345.45],
-    "normalized_bbox": [0.5445, 0.5758, 0.0889, 0.2115]
-  }
-]
-```
-
----
-
-## 8. Future Engineering Roadmap
-
-1. **Dataset Scale-Up (Model-Assisted Annotation):**
-   - Leverage the 19 unannotated operational recordings in `videos/` using pseudo-labeling via `models/best.pt` to expand both training and validation splits to 250+ diverse frames.
-2. **Hard Negative Mining:**
-   - Incorporate panel views containing circuit breakers, terminal rails, and rectangular cutouts without switches to further suppress background false alarms.
-3. **Gripper Occlusion Robustness:**
-   - Annotate frames where the robotic arm end-effector partially occludes the switch during the final approach phase to ensure stable continuous tracking.
-4. **Temporal Filtering & Tracking:**
-   - Integrate ByteTrack / SORT tracking to maintain switch identity and filter out single-frame confidence jitter across continuous video streams.
-5. **Edge Deployment Optimization:**
-   - Export `models/best.pt` to TensorRT FP16 / ONNX runtime for sub-2ms latency on the rover's onboard companion computer.
-
----
-
-## 9. Team Contribution Statement
-
-- **Marko Pasternak:** Dataset collection and annotation, development of the control element recognition system, perception pipeline design, training and evaluation.
-- **Marta Kosiv:** Modeling, evaluation, documentation, robotics interface specifications.
-- **Solomiia Hadiichuk:** Modeling, evaluation, documentation, benchmark auditing.
-
-*All participants agree with this distribution of responsibilities.*

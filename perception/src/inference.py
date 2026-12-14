@@ -46,12 +46,20 @@ logger = logging.getLogger("inference")
 
 # Class styling palette (BGR format for OpenCV)
 CLASS_COLORS = {
-    0: (40, 60, 240),    # main_off: High-visibility Red/Crimson
-    1: (60, 215, 60),    # main_on : High-visibility Emerald Green
+    0: (40, 60, 240),    # main_off: Crimson Red
+    1: (60, 215, 60),    # main_on : Emerald Green
+    2: (40, 140, 245),   # toggle_off: Orange
+    3: (210, 210, 50),   # toggle_on : Cyan/Teal
+    4: (180, 60, 220),   # breaker_off: Magenta
+    5: (80, 235, 160),   # breaker_on : Mint Green
 }
 CLASS_NAMES = {
     0: "main_off",
     1: "main_on",
+    2: "toggle_off",
+    3: "toggle_on",
+    4: "breaker_off",
+    5: "breaker_on",
 }
 
 
@@ -361,7 +369,7 @@ class SwitchDetector:
                 )
 
                 # Draw state label badge
-                state_tag = "ON" if cls_id == 1 else "OFF"
+                state_tag = "ON" if str(cls_name).endswith("_on") else "OFF"
                 dist_val = telemetry_entry.get("distance_m")
                 dist_str = f" | {dist_val:.2f}m" if dist_val is not None else ""
                 label_text = f"{cls_name} [{state_tag}] {conf:.2f}{dist_str}"
@@ -395,8 +403,8 @@ class SwitchDetector:
         # Draw HUD overlay (FPS & detection counts)
         if render_visuals:
             hud_y = 28
-            on_count = sum(1 for d in detections if d["class_id"] == 1)
-            off_count = sum(1 for d in detections if d["class_id"] == 0)
+            on_count = sum(1 for d in detections if str(d["class_name"]).endswith("_on"))
+            off_count = len(detections) - on_count
 
             hud_text = f"Switches: {len(detections)} (ON: {on_count} | OFF: {off_count})"
             if fps_val is not None:

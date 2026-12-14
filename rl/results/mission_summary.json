@@ -1,0 +1,67 @@
+{
+  "verified_goals": 4,
+  "physics_verified_goals": 4,
+  "total_goals": 4,
+  "localized_switches_scan1": 24,
+  "localized_switches_audit": 24,
+  "disturbed_non_target_switches": 0,
+  "video_frames": 960,
+  "video_fps": 25,
+  "video_stride": 1,
+  "video_duration_sec": 38.4,
+  "panel_normal_err_deg": 0.467,
+  "smoothness_metrics": {
+    "max_dtcp_mm_per_frame": 13.04,
+    "p99_dtcp_mm_per_frame": 8.69,
+    "mean_accel_mm_per_frame2": 0.43,
+    "max_accel_mm_per_frame2": 10.36
+  },
+  "checklist": [
+    {
+      "goal": "Rotary #1 -> ON",
+      "joint_name": "panel_main_switch_1_joint",
+      "desired_state": "on",
+      "yolo_final_state": "on",
+      "true_physics_state": "on",
+      "status": "DONE",
+      "yolo_verified": true,
+      "physics_verified": true
+    },
+    {
+      "goal": "Rotary #2 -> OFF",
+      "joint_name": "panel_main_switch_2_joint",
+      "desired_state": "off",
+      "yolo_final_state": "off",
+      "true_physics_state": "off",
+      "status": "SKIPPED",
+      "yolo_verified": true,
+      "physics_verified": true
+    },
+    {
+      "goal": "Toggle #2 -> ON",
+      "joint_name": "panel_switch_4_joint",
+      "desired_state": "on",
+      "yolo_final_state": "on",
+      "true_physics_state": "on",
+      "status": "DONE",
+      "yolo_verified": true,
+      "physics_verified": true
+    },
+    {
+      "goal": "Toggle #4 -> OFF",
+      "joint_name": "panel_switch_2_joint",
+      "desired_state": "off",
+      "yolo_final_state": "off",
+      "true_physics_state": "off",
+      "status": "DONE",
+      "yolo_verified": true,
+      "physics_verified": true
+    }
+  ],
+  "video_path": "rl/results/videos/erc_multiswitch_mission_demo.mp4",
+  "screenshots": [
+    "rl/results/mission_before_after.png",
+    "rl/results/mission_storyboard.png",
+    "rl/results/panel_3d_stereo_localization.png"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "rotary": {
+    "episodes": 20,
+    "privileged_sac_success": 1.0,
+    "vision_attempt1_success": 1.0,
+    "closed_loop_final_success": 1.0,
+    "yolo_verification_accuracy": 0.95,
+    "mean_3d_loc_err_mm": 1.46,
+    "disturb_rate": 0.0
+  },
+  "toggle": {
+    "episodes": 20,
+    "privileged_sac_success": 1.0,
+    "vision_attempt1_success": 0.95,
+    "closed_loop_final_success": 0.95,
+    "yolo_verification_accuracy": 1.0,
+    "mean_3d_loc_err_mm": 3.47,
+    "disturb_rate": 0.0
+  },
+  "breaker": {
+    "episodes": 20,
+    "privileged_sac_success": 0.4,
+    "vision_attempt1_success": 0.15,
+    "closed_loop_final_success": 0.25,
+    "yolo_verification_accuracy": 0.75,
+    "mean_3d_loc_err_mm": 2.03,
+    "disturb_rate": 0.3
+  }
+}
