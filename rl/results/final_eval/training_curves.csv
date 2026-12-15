@@ -1,0 +1,725 @@
+run,kind,stage,action_mode,phase,env_steps,success,init
+sac_joint_toggle_s0,toggle,0,joint,joint actions,20000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,40000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,60000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,80000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,100000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,120000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,140000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,160000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,180000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,200000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,220000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,240000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,260000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,280000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,300000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,320000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,340000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,360000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,380000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,400000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,420000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,440000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,460000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,480000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,500000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,520000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,540000,0.0,
+sac_joint_toggle_s0,toggle,0,joint,joint actions,560000,1.0,
+sac_cartesian_toggle_s0,toggle,0,cartesian,main,20000,0.0,
+sac_cartesian_toggle_s0,toggle,0,cartesian,main,40000,1.0,
+sac_cartesian_toggle_s1,toggle,1,cartesian,main,60000,0.1,sac_cartesian_toggle_s0
+sac_cartesian_toggle_s1,toggle,1,cartesian,main,80000,0.0,sac_cartesian_toggle_s0
+sac_cartesian_toggle_s1,toggle,1,cartesian,main,100000,0.0,sac_cartesian_toggle_s0
+sac_cartesian_toggle_s1,toggle,1,cartesian,main,120000,0.0,sac_cartesian_toggle_s0
+sac_cartesian_toggle_s1,toggle,1,cartesian,main,140000,0.0,sac_cartesian_toggle_s0
+sac_cartesian_toggle_s1,toggle,1,cartesian,main,160000,0.0,sac_cartesian_toggle_s0
+sac_cartesian_toggle_s1,toggle,1,cartesian,main,180000,0.0333,sac_cartesian_toggle_s0
+sac_cartesian_toggle_s1,toggle,1,cartesian,main,200000,0.0,sac_cartesian_toggle_s0
+sac_cartesian_toggle_s1,toggle,1,cartesian,main,220000,0.0,sac_cartesian_toggle_s0
+sac_cartesian_toggle_s1,toggle,1,cartesian,main,240000,0.0,sac_cartesian_toggle_s0
+sac_cartesian_toggle_s1,toggle,1,cartesian,main,260000,0.0,sac_cartesian_toggle_s0
+sac_cartesian_toggle_s1,toggle,1,cartesian,main,280000,0.0,sac_cartesian_toggle_s0
+sac_cartesian_toggle_s1,toggle,1,cartesian,main,300000,0.0,sac_cartesian_toggle_s0
+sac_cartesian_toggle_s1,toggle,1,cartesian,main,320000,0.0,sac_cartesian_toggle_s0
+sac_cartesian_toggle_s1,toggle,1,cartesian,main,340000,0.0,sac_cartesian_toggle_s0
+sac_cartesian_toggle_s1,toggle,1,cartesian,main,360000,0.1333,sac_cartesian_toggle_s0
+sac_cartesian_toggle_s1,toggle,1,cartesian,main,380000,0.0,sac_cartesian_toggle_s0
+sac_cartesian_toggle_s1,toggle,1,cartesian,main,400000,0.2667,sac_cartesian_toggle_s0
+sac_cartesian_toggle_s1,toggle,1,cartesian,main,420000,0.0333,sac_cartesian_toggle_s0
+sac_cartesian_toggle_s1,toggle,1,cartesian,main,440000,0.3333,sac_cartesian_toggle_s0
+sac_cartesian_toggle_s1,toggle,1,cartesian,main,460000,0.1667,sac_cartesian_toggle_s0
+sac_cartesian_toggle_s1,toggle,1,cartesian,main,480000,0.5333,sac_cartesian_toggle_s0
+sac_cartesian_toggle_s1,toggle,1,cartesian,main,500000,0.0667,sac_cartesian_toggle_s0
+sac_cartesian_toggle_s1,toggle,1,cartesian,main,520000,0.4,sac_cartesian_toggle_s0
+sac_cartesian_toggle_s1,toggle,1,cartesian,main,540000,0.1667,sac_cartesian_toggle_s0
+sac_cartesian_toggle_s1,toggle,1,cartesian,main,560000,0.6333,sac_cartesian_toggle_s0
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,580000,0.0333,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,600000,0.2667,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,620000,0.4,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,640000,0.6667,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,660000,0.4333,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,680000,0.7,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,700000,0.8,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,720000,0.8667,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,740000,0.9333,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,760000,0.9667,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,780000,0.9667,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,800000,0.8667,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,820000,0.9333,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,840000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,860000,0.9667,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,880000,0.9667,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,900000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,920000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,940000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,960000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,980000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1000000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1020000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1040000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1060000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1080000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1100000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1120000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1140000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1160000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1180000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1200000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1220000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1240000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1260000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1280000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1300000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1320000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1340000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1360000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1380000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1400000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1420000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1440000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1460000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1480000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1500000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1520000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1540000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1560000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1580000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1600000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1620000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1640000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1660000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1680000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1700000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1720000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1740000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1760000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1780000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1800000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1820000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1840000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1860000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1880000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1900000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1920000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1940000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1960000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,1980000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,2000000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,2020000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,2040000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,2060000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,2080000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,2100000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,2120000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,2140000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,2160000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,2180000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,2200000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,2220000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,2240000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,2260000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,2280000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,2300000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,2320000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,2340000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,2360000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,2380000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,2400000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,2420000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,2440000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,2460000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2,toggle,2,cartesian,main,2480000,1.0,sac_cartesian_toggle_s1
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2420000,0.0667,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2440000,0.1333,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2460000,0.1,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2480000,0.2667,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2500000,0.3333,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2520000,0.1333,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2540000,0.3333,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2560000,0.6,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2580000,0.5333,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2600000,0.8667,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2620000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2640000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2660000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2680000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2700000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2720000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2740000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2760000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2780000,0.9333,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2800000,0.9667,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2820000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2840000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2860000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2880000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2900000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2920000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2940000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2960000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,2980000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3000000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3020000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3040000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3060000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3080000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3100000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3120000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3140000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3160000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3180000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3200000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3220000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3240000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3260000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3280000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3300000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3320000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3340000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3360000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3380000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3400000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3420000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3440000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3460000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3480000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3500000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3520000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3540000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3560000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3580000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3600000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3620000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3640000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3660000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3680000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3700000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3720000,0.9333,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3740000,0.6,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3760000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3780000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3800000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3820000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3840000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3860000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3880000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3900000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3920000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3940000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3960000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,3980000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4000000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4020000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4040000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4060000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4080000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4100000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4120000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4140000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4160000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4180000,0.9667,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4200000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4220000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4240000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4260000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4280000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4300000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4320000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4340000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4360000,0.9333,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4380000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4400000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4420000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4440000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4460000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4480000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4500000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4520000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4540000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4560000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_toggle_s2_smooth,toggle,2,cartesian,smooth fine-tune,4580000,1.0,sac_cartesian_toggle_s2
+sac_cartesian_rotary_s0,rotary,0,cartesian,main,20000,0.0,
+sac_cartesian_rotary_s0,rotary,0,cartesian,main,40000,0.0,
+sac_cartesian_rotary_s0,rotary,0,cartesian,main,60000,0.0,
+sac_cartesian_rotary_s0,rotary,0,cartesian,main,80000,0.0,
+sac_cartesian_rotary_s0,rotary,0,cartesian,main,100000,0.0,
+sac_cartesian_rotary_s0,rotary,0,cartesian,main,120000,0.0,
+sac_cartesian_rotary_s0,rotary,0,cartesian,main,140000,0.0,
+sac_cartesian_rotary_s0,rotary,0,cartesian,main,160000,1.0,
+sac_cartesian_rotary_s1,rotary,1,cartesian,main,180000,0.3,sac_cartesian_rotary_s0
+sac_cartesian_rotary_s1,rotary,1,cartesian,main,200000,0.5667,sac_cartesian_rotary_s0
+sac_cartesian_rotary_s1,rotary,1,cartesian,main,220000,0.5667,sac_cartesian_rotary_s0
+sac_cartesian_rotary_s1,rotary,1,cartesian,main,240000,0.8333,sac_cartesian_rotary_s0
+sac_cartesian_rotary_s1,rotary,1,cartesian,main,260000,1.0,sac_cartesian_rotary_s0
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,280000,0.2333,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,300000,0.6,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,320000,0.4333,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,340000,0.7333,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,360000,0.9,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,380000,0.8,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,400000,0.8333,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,420000,0.9,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,440000,0.9667,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,460000,0.9667,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,480000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,500000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,520000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,540000,0.9667,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,560000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,580000,0.9667,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,600000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,620000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,640000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,660000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,680000,0.9667,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,700000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,720000,0.9667,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,740000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,760000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,780000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,800000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,820000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,840000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,860000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,880000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,900000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,920000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,940000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,960000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,980000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1000000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1020000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1040000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1060000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1080000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1100000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1120000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1140000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1160000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1180000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1200000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1220000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1240000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1260000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1280000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1300000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1320000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1340000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1360000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1380000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1400000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1420000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1440000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1460000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1480000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1500000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1520000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1540000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1560000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1580000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1600000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1620000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1640000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1660000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1680000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1700000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1720000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1740000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1760000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1780000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1800000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1820000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1840000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1860000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1880000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1900000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1920000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1940000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1960000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,1980000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2000000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2020000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2040000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2060000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2080000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2100000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2120000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2140000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2160000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2180000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2200000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2220000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2240000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2260000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2280000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2300000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2320000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2340000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2360000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2380000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2400000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2420000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2440000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2460000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2480000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2500000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2520000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2540000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2560000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2580000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2600000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2620000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2640000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2660000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2680000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2700000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2720000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2740000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2760000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2780000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2800000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2820000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2840000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2860000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2880000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2900000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2920000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2940000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2960000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,2980000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2,rotary,2,cartesian,main,3000000,1.0,sac_cartesian_rotary_s1
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,2840000,0.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,2860000,0.0333,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,2880000,0.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,2900000,0.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,2920000,0.4333,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,2940000,0.6667,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,2960000,0.7,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,2980000,0.4333,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3000000,0.5333,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3020000,0.9333,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3040000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3060000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3080000,0.9333,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3100000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3120000,0.9667,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3140000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3160000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3180000,0.9667,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3200000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3220000,0.9667,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3240000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3260000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3280000,0.9667,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3300000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3320000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3340000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3360000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3380000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3400000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3420000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3440000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3460000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3480000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3500000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3520000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3540000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3560000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3580000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3600000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3620000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3640000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3660000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3680000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3700000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3720000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3740000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3760000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3780000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3800000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3820000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3840000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3860000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3880000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3900000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3920000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3940000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3960000,0.9667,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,3980000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4000000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4020000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4040000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4060000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4080000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4100000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4120000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4140000,0.9333,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4160000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4180000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4200000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4220000,0.9667,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4240000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4260000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4280000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4300000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4320000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4340000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4360000,0.9333,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4380000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4400000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4420000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4440000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4460000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4480000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4500000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4520000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4540000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4560000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4580000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4600000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4620000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4640000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4660000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4680000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4700000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4720000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4740000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4760000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4780000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4800000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4820000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4840000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4860000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4880000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4900000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4920000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4940000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4960000,1.0,sac_cartesian_rotary_s2
+sac_cartesian_rotary_s2_smooth,rotary,2,cartesian,smooth fine-tune,4980000,0.9667,sac_cartesian_rotary_s2
+sac_cartesian_breaker_s0,breaker,0,cartesian,from scratch,20000,0.0,
+sac_cartesian_breaker_s0,breaker,0,cartesian,from scratch,40000,0.0,
+sac_cartesian_breaker_s0,breaker,0,cartesian,from scratch,60000,0.0,
+sac_cartesian_breaker_s0,breaker,0,cartesian,from scratch,80000,0.0,
+sac_cartesian_breaker_s0,breaker,0,cartesian,from scratch,100000,0.0,
+sac_cartesian_breaker_s0,breaker,0,cartesian,from scratch,120000,0.0,
+sac_cartesian_breaker_s1,breaker,1,cartesian,from scratch,140000,0.0,sac_cartesian_breaker_s0
+sac_cartesian_breaker_s1,breaker,1,cartesian,from scratch,160000,0.0,sac_cartesian_breaker_s0
+sac_cartesian_breaker_s1,breaker,1,cartesian,from scratch,180000,0.0,sac_cartesian_breaker_s0
+sac_cartesian_breaker_s1,breaker,1,cartesian,from scratch,200000,0.0,sac_cartesian_breaker_s0
+sac_cartesian_breaker_s1,breaker,1,cartesian,from scratch,220000,0.0,sac_cartesian_breaker_s0
+sac_cartesian_breaker_s1,breaker,1,cartesian,from scratch,240000,0.0,sac_cartesian_breaker_s0
+sac_cartesian_breaker_s1,breaker,1,cartesian,from scratch,260000,0.0,sac_cartesian_breaker_s0
+sac_cartesian_breaker_s1,breaker,1,cartesian,from scratch,280000,0.0,sac_cartesian_breaker_s0
+sac_cartesian_breaker_s1,breaker,1,cartesian,from scratch,300000,0.0,sac_cartesian_breaker_s0
+sac_cartesian_breaker_s1,breaker,1,cartesian,from scratch,320000,0.0,sac_cartesian_breaker_s0
+sac_cartesian_breaker_s1,breaker,1,cartesian,from scratch,340000,0.1,sac_cartesian_breaker_s0
+sac_cartesian_breaker_s1,breaker,1,cartesian,from scratch,360000,0.0333,sac_cartesian_breaker_s0
+sac_cartesian_breaker_s1,breaker,1,cartesian,from scratch,380000,0.0,sac_cartesian_breaker_s0
+sac_cartesian_breaker_s1,breaker,1,cartesian,from scratch,400000,0.0,sac_cartesian_breaker_s0
+sac_cartesian_breaker_s1,breaker,1,cartesian,from scratch,420000,0.0,sac_cartesian_breaker_s0
+sac_cartesian_breaker_s1,breaker,1,cartesian,from scratch,440000,0.0,sac_cartesian_breaker_s0
+sac_cartesian_breaker_s1,breaker,1,cartesian,from scratch,460000,0.0,sac_cartesian_breaker_s0
+sac_cartesian_breaker_s1,breaker,1,cartesian,from scratch,480000,0.0,sac_cartesian_breaker_s0
+sac_cartesian_breaker_s1,breaker,1,cartesian,from scratch,500000,0.0667,sac_cartesian_breaker_s0
+sac_cartesian_breaker_s1,breaker,1,cartesian,from scratch,520000,0.0,sac_cartesian_breaker_s0
+sac_cartesian_breaker_s1,breaker,1,cartesian,from scratch,540000,0.0,sac_cartesian_breaker_s0
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,440000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,460000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,480000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,500000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,520000,0.0333,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,540000,0.0333,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,560000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,580000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,600000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,620000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,640000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,660000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,680000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,700000,0.0333,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,720000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,740000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,760000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,780000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,800000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,820000,0.0667,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,840000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,860000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,880000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,900000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,920000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,940000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,960000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,980000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1000000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1020000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1040000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1060000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1080000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1100000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1120000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1140000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1160000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1180000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1200000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1220000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1240000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1260000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1280000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1300000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1320000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1340000,0.0333,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1360000,0.0333,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1380000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1400000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1420000,0.0333,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1440000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1460000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1480000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1500000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1520000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1540000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1560000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1580000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1600000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1620000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1640000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1660000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1680000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s2,breaker,2,cartesian,from scratch,1700000,0.0,sac_cartesian_breaker_s1
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,760000,0.1333,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,780000,0.0,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,800000,0.0,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,820000,0.0,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,840000,0.0,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,860000,0.1333,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,880000,0.0,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,900000,0.0667,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,920000,0.0333,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,940000,0.0,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,960000,0.0333,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,980000,0.2667,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,1000000,0.2,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,1020000,0.1333,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,1040000,0.3667,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,1060000,0.3333,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,1080000,0.4,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,1100000,0.4,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,1120000,0.3667,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,1140000,0.3667,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,1160000,0.4667,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,1180000,0.0667,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,1200000,0.2333,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,1220000,0.4667,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,1240000,0.1333,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,1260000,0.5333,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,1280000,0.4333,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,1300000,0.6,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,1320000,0.3667,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,1340000,0.5,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,1360000,0.6,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,1380000,0.4667,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,1400000,0.6,init_snapshots
+sac_cartesian_breaker_s1_from_toggle,breaker,1,cartesian,main,1420000,0.4,init_snapshots
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1420000,0.1,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1440000,0.0667,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1460000,0.1333,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1480000,0.0333,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1500000,0.1,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1520000,0.2333,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1540000,0.4,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1560000,0.3,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1580000,0.2333,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1600000,0.2,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1620000,0.2667,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1640000,0.2667,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1660000,0.4333,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1680000,0.3667,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1700000,0.1667,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1720000,0.4,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1740000,0.5667,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1760000,0.3333,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1780000,0.4667,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1800000,0.3667,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1820000,0.4,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1840000,0.3667,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1860000,0.4667,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1880000,0.5,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1900000,0.3,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1920000,0.5333,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1940000,0.4333,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1960000,0.5,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,1980000,0.4,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,2000000,0.3667,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,2020000,0.6,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,2040000,0.5333,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,2060000,0.4667,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,2080000,0.4,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,2100000,0.5667,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_from_toggle,breaker,2,cartesian,main,2120000,0.6,sac_cartesian_breaker_s1_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2040000,0.0,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2060000,0.0,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2080000,0.0667,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2100000,0.0667,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2120000,0.0333,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2140000,0.0333,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2160000,0.0,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2180000,0.1333,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2200000,0.1,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2220000,0.0667,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2240000,0.1333,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2260000,0.1,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2280000,0.1,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2300000,0.1333,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2320000,0.3333,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2340000,0.1333,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2360000,0.2,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2380000,0.1667,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2400000,0.1667,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2420000,0.3333,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2440000,0.3,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2460000,0.4,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2480000,0.3333,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2500000,0.2667,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2520000,0.3333,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2540000,0.3333,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2560000,0.3,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2580000,0.3,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2600000,0.2667,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2620000,0.2667,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2640000,0.2333,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2660000,0.4667,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2680000,0.2667,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2700000,0.5,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2720000,0.4667,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2740000,0.4,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2760000,0.5,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2780000,0.2333,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2800000,0.4667,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2820000,0.1667,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2840000,0.4667,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2860000,0.5,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2880000,0.4333,sac_cartesian_breaker_s2_from_toggle
+sac_cartesian_breaker_s2_direct_smooth,breaker,2,cartesian,smooth fine-tune,2900000,0.4667,sac_cartesian_breaker_s2_from_toggle

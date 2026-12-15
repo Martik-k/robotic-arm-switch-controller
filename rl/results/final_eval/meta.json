@@ -1,0 +1,22 @@
+{
+  "git_commit": "a64877174971e7759575c79084c37050225f1b1c",
+  "date": "2026-12-15 21:13",
+  "python": "3.12.3",
+  "packages": {
+    "mujoco": "3.3.0",
+    "gymnasium": "1.4.0",
+    "stable_baselines3": "2.9.0",
+    "torch": "2.14.1",
+    "numpy": "2.5.4"
+  },
+  "models": {
+    "rotary": "models/sac_cartesian_rotary_s2_smooth/best_model.zip",
+    "toggle": "models/sac_cartesian_toggle_s2_smooth/best_model.zip",
+    "breaker": "models/sac_cartesian_breaker_s2_direct_smooth/best_model.zip"
+  },
+  "stage": 2,
+  "deterministic_policy": true,
+  "train_seeds_per_kind": 1,
+  "episodes_per_method_and_kind": 100,
+  "target_rule": "targets of the kind in turn: target = targets[i % len(targets)]"
+}

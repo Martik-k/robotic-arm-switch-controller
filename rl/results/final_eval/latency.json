@@ -1,0 +1,16 @@
+{
+  "sac_forward": {
+    "median_ms": 1.375,
+    "p95_ms": 1.917
+  },
+  "cartesian_ik": {
+    "median_ms": 0.266,
+    "p95_ms": 0.282
+  },
+  "control_period_ms": 40.0,
+  "measured_steps": 480,
+  "device": "cpu",
+  "cpu": "x86_64",
+  "torch_threads": 20,
+  "not_included": "camera rendering, YOLO, simulation"
+}

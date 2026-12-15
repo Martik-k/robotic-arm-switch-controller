@@ -131,6 +131,30 @@ Known limitations of the source models (worth fixing in the rover repo):
 
 ### Results
 
+#### 0. Final evaluation: SAC vs scripted IK on the same 100 panel poses (`results/final_eval/`)
+
+Stage 2, eval seeds 10000–10099 (not used in training), identical scene for both methods (checked per episode), deterministic SAC, 95% Wilson intervals, **1 training seed per kind** (spread between training runs not measured). Full table with McNemar tests, times and contacts: `results/final_eval/summary.md`.
+
+| Switch kind | SAC | Scripted IK | Paired (McNemar): SAC only / IK only | Time to flip, SAC (median) |
+|---|---|---|---|---|
+| rotary | 100% [96–100] | 25% [18–34] | 75 / 0, p < 1e-20 | 1.62 s |
+| toggle | 100% [96–100] | 49% [39–59] | 51 / 0, p < 1e-15 | 1.50 s |
+| breaker | 55% [45–64] | 35% [26–45] | 33 / 13, p = 0.0045 | 2.68 s |
+
+* **Breakers depend on direction:** SAC lifts a breaker lever in 55/56 episodes (98%) but pushes it down in 0/44; the scripted IK pushes down in 12/44 (27%), so pushing down is physically possible and the SAC policy simply never learned it. The 21 mm gripper vs 18 mm breaker pitch explains the panel contacts (59% of SAC episodes), not the whole failure.
+* **Compute per 40 ms control step** (`results/final_eval/latency.json`, CPU): SAC forward pass 1.4 ms (p95 1.9 ms), Cartesian IK 0.27 ms. Camera rendering, YOLO and the full camera-to-motion loop are not included.
+* **Charts** (`results/plots/`): `sac_vs_scripted.png`, `breaker_by_direction.png`, `cartesian_vs_joint.png` (toggle stage 0: 40k vs 560k env steps to ≥ 90% success, one run each), `curriculum_curves.png`.
+
+Reproduce (from `rl/`; the curve export needs the local run folders, its output CSV is committed):
+
+```bash
+python -m scripts.final_eval                 # ~3 min: results/final_eval/episodes.csv
+python -m scripts.summarize_final_eval       # summary.md / summary.json from episodes.csv only
+python -m scripts.measure_step_latency       # latency.json
+python -m scripts.export_training_curves --runs-dir models --runs-dir ~/rl_models_archive
+python -m scripts.plot_final_eval            # results/plots/*.png
+```
+
 #### 1. Privileged Stage-2 Specialist SAC Policies vs. Scripted IK (60 episodes each, `results/overnight_summary.md`)
 
 | Switch kind | Oracle SAC success | Closed-Loop Vision + SAC | Scripted IK (Privileged) | RL time to flip | RL TCP speed (95th pct.) |
