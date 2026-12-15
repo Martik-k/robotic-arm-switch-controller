@@ -30,7 +30,8 @@ An end-to-end autonomous perception and control system for the 6-DOF **Indomitus
 8. [Evaluation Metrics & Final Benchmarks](#8-evaluation-metrics--final-benchmarks)
 9. [Project Roadmap & Risk Management](#9-project-roadmap--risk-management)
 10. [Team Contribution Statement](#10-team-contribution-statement)
-11. [References](#11-references)
+11. [AI Usage](#11-ai-usage)
+12. [References](#12-references)
 
 ---
 
@@ -237,8 +238,8 @@ In `rl/src/panel_env.py`, each specialist **Soft Actor-Critic (SAC)** policy con
 # 1. Run the autonomous multi-switch ERC maintenance mission & record 1.0x real-time 25 FPS MP4 demo:
 MUJOCO_GL=egl python rl/scripts/run_mission.py
 
-# 2. Run 60-episode Stage-2 closed-loop Vision+SAC vs. Privileged SAC benchmark:
-MUJOCO_GL=egl python rl/scripts/run_closed_loop.py --episodes 20
+# 2. Run the Stage-2 closed-loop Vision+SAC vs. Privileged SAC benchmark (20 episodes per kind, 60 total):
+MUJOCO_GL=egl python rl/scripts/run_closed_loop.py --episodes-per-kind 20
 
 # 3. Run 3D localization error vs. Stage-2 SAC success sensitivity ablation:
 MUJOCO_GL=egl python rl/scripts/benchmark_noise_ablation.py --episodes 30
@@ -308,6 +309,32 @@ Evaluated on randomized **Stage-2** panels using **zero privileged coordinates**
 
 ![Closed-Loop Vision + RL Benchmarks & 3D Localization Sensitivity Ablation](perception/benchmarks/simulation/localization_noise_vs_rl_success.png)
 
+The privileged columns of this table come from the earlier 60-episode evaluation; the paired evaluation on 100 poses with confidence intervals is in 8.5.
+
+---
+
+### 8.5 Paired Evaluation: SAC vs. Scripted IK on the Same 100 Panel Poses
+Stage 2, eval seeds `10000–10099` (not used in training), the same scene for both methods (checked per episode), deterministic SAC, 95% Wilson intervals, **1 training seed per switch kind** (spread between training runs not measured). Privileged coordinates for both methods. Full table: [`rl/results/final_eval/summary.md`](rl/results/final_eval/summary.md).
+
+| Switch kind | SAC | Scripted IK | McNemar (SAC only / IK only) | SAC time to flip (median) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Rotary** | **100%** [96–100] | 25% [18–34] | 75 / 0, p < 1e-20 | 1.62 s |
+| **Toggle** | **100%** [96–100] | 49% [39–59] | 51 / 0, p < 1e-15 | 1.50 s |
+| **Breaker** | **55%** [45–64] | 35% [26–45] | 33 / 13, p = 0.0045 | 2.68 s |
+
+- **Breakers fail in one direction:** SAC lifts a breaker lever in 55/56 episodes (98%) but never pushes it down (0/44), while the scripted IK pushes down in 12/44 (27%). Pushing down is physically possible; the policy did not learn it. The 21 mm jaw vs. 18 mm breaker pitch explains the panel contacts (59% of SAC episodes), not the whole failure.
+- **Action-side compute per 40 ms control step** (CPU): SAC forward pass 1.4 ms, Cartesian IK 0.27 ms ([`latency.json`](rl/results/final_eval/latency.json)); the full camera-to-motion loop was not timed.
+- **Cartesian vs. joint actions** (toggle, stage 0, one run each): ≥ 90% success after 40k vs. 560k environment steps.
+
+![SAC vs. Scripted IK on the same 100 poses](rl/results/plots/sac_vs_scripted.png)
+
+Reproduce (about 3 minutes on CPU):
+```bash
+cd rl
+MUJOCO_GL=egl python -m scripts.final_eval          # results/final_eval/episodes.csv (one row per episode)
+python -m scripts.summarize_final_eval             # summary.md / summary.json from episodes.csv only
+```
+
 ---
 
 ## 9. Project Roadmap & Risk Management
@@ -340,7 +367,27 @@ All participants contributed actively to the conception, implementation, and eva
 
 ---
 
-## 11. References
+## 11. AI Usage
+
+We used AI assistants throughout the project and declare it per part. Every number in this README is produced by a script in the repository from saved raw results, not written by hand.
+
+**Tools:** Claude Code (Anthropic), Google Gemini / Antigravity. <!-- TODO: each member: add any other tools you used -->
+
+**What they were used for:**
+- **Simulation and RL (Marta Kosiv, Claude Code):** converting the rover xacro models to MJCF (`rl/scripts/build_assets.py`); writing the MuJoCo scene and the Gymnasium environment (`rl/src/scene.py`, `rl/src/panel_env.py`), the scripted IK baseline, the training, evaluation and overnight scripts; the paired final evaluation with statistics and the charts (`rl/scripts/final_eval.py`, `summarize_final_eval.py`, `plot_final_eval.py`); drafting documentation. The design decisions (our own arm instead of Meta-World, Cartesian actions, curriculum stages, one policy per switch kind, what to penalize in the reward) were made by the team and are explained in `rl/README.md`.
+- **Perception and integration (Marko Pasternak):** refactoring the data-generation, evaluation and visualization scripts; prototyping the 2-view stereo triangulation, RANSAC plane fit and trajectory smoothing (`rl/src/perception_bridge.py`, `rl/src/perception_wrapper.py`); polishing documentation.
+- **Reward, experiments and evaluation (Solomiia Hadiichuk):** <!-- TODO: Solomiia: describe your AI usage -->
+- **Text:** editing README sections and slide text.
+
+**How we checked the results:**
+- `rl/scripts/check_panel_env.py` runs the Gymnasium `check_env` and random episodes for every switch kind and stage; the scene was inspected in the MuJoCo viewer (`rl/scripts/view_scene.py`), which is how we found and fixed switches sunk into the panel and wrong collision shapes.
+- We watched the recorded episodes: this is how reward hacking was found (hovering at the handle, lunging, avoiding the panel) and fixed with potential-based shaping, and how jerky motion was found and fixed.
+- In the final evaluation, the success flag was compared with the real switch angle (`qpos`), both methods were checked to see identical panel poses, a repeated run gave identical numbers, and the results were compared with the earlier 60-episode evaluation (all within the intervals).
+- Perception: synthetic labels come from MuJoCo segmentation masks, 3D positions were compared with the true handle positions on 600 switches, and closed-loop success was checked both with YOLO and with the simulator joint angles.
+
+---
+
+## 12. References
 
 <a id="1">[1]</a> A. Annusewicz-Mistal et al., "Autonomous manipulator of a mobile robot based on a vision system," *Applied Sciences*, vol. 13, no. 1, p. 439, 2023. doi: [10.3390/app13010439](https://doi.org/10.3390/app13010439).
 
